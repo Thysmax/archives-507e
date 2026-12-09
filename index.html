@@ -62,6 +62,9 @@ figure img{width:100%;border:1px solid #0d0f10}
 figcaption{padding:9px 8px 3px;color:#e4e8e9;font-size:16px;line-height:1.35;text-align:center;text-wrap:balance}
 .wide img{aspect-ratio:2.1;object-fit:cover;object-position:50% 60%}
 .top img{object-position:50% 12%}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:30px 0}
+.pair figure{margin:0}
+.pair img{aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
 .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin:40px 0}
 .duo.r{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 .duo.r figure{order:2}
@@ -167,7 +170,7 @@ body{font-size:18px}
 #nav{columns:1;padding-inline:16px}
 main{padding-top:24px}
 .sheet{padding:44px 20px 48px}
-.duo,.duo.r,.two,.books,.tracks{grid-template-columns:minmax(0,1fr)}
+.duo,.duo.r,.pair,.two,.books,.tracks{grid-template-columns:minmax(0,1fr)}
 .duo{gap:20px}
 .duo.r figure{order:0}
 .flags{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -255,8 +258,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <div><dt>Tempestus, Pacificus</dt><dd>Le sud et l'ouest. Des régions en grande partie ralliées.</dd></div>
 <div><dt>Ocularis Terribus</dt><dd>« L'œil terrible », en vieille langue. Une région de tempêtes permanentes, interdite à la navigation. Par nuit claire, on en devine la lueur depuis Veyrhald.</dd></div>
 </dl>
-<h3>Voyager par le Warp</h3>
-<p>Les étoiles sont trop éloignées pour un voyage normal. Les vaisseaux plongent donc dans le Warp, une dimension où les distances ne comptent plus. Un champ de protection, le champ de Geller, isole l'équipage de ce qui se trouve dehors. Les marins ferment les volets et n'en parlent pas.</p>
+<div class="duo"><figure><img src="vaisseau.webp" alt="Un immense vaisseau de guerre à la proue blindée, près d'un éclair violet" loading="lazy"><figcaption>Une flotte impériale près d'une déchirure du Warp. Artiste non identifié.</figcaption></figure><div><h3>Voyager par le Warp</h3><p>Les étoiles sont trop éloignées pour un voyage normal. Les vaisseaux plongent donc dans le Warp, une dimension où les distances ne comptent plus.</p><p>Un champ de protection, le champ de Geller, isole l'équipage de ce qui se trouve dehors. Les marins ferment les volets et n'en parlent pas.</p></div></div>
 <p>Pour se diriger, il faut un <b>Navigator</b>, un humain né avec un troisième œil. Il se guide sur l'<b>Astronomican</b>, un phare psychique qui brille depuis Terra. Le temps s'écoule mal là-bas : une flotte attendue au printemps peut arriver trois ans plus tard, ou deux semaines plus tôt.</p>
 <h3>Envoyer un message</h3>
 <p>La radio ne sert qu'autour d'une planète. Entre deux mondes, on passe par un <b>astropathe</b>, un psyker qui envoie des images par la pensée. Un autre les reçoit et les interprète. Beaucoup de messages arrivent déformés, en retard, ou jamais.</p>
@@ -276,6 +278,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <div><dt>Astartes<small>2,30 m</small></dt><dd>Le Space Marine. Son armure lui ajoute encore une vingtaine de centimètres.</dd></div>
 <div class="now"><dt>Vous<small style="color:inherit">1,83 m, les bons jours</small></dt><dd>L'image dit « Imperial Guard ». À votre époque, on dit Armée Impériale. Les Primaris, eux, n'existent pas encore.</dd></div>
 </dl>
+<div class="duo r"><figure><img src="tonnerre.webp" alt="Des Guerriers Tonnerre chargent, armures incomplètes, épée tronçonneuse en main" loading="lazy"><figcaption>Des Guerriers Tonnerre pendant l'unification de Terra. Artiste non identifié.</figcaption></figure><div><h3>Avant eux, les Guerriers Tonnerre</h3><p>Ils ont conquis Terra pour l'Empereur. Plus forts qu'un Astartes, mais violents, et leur corps finissait par lâcher.</p><p>Les éclairs croisés sont l'emblème de cette époque. Les Space Marines ont pris leur place.</p></div></div>
 <h3>Comment naît un Space Marine</h3>
 <p><b>Le choix.</b> On prend des garçons de dix à quatorze ans environ, les plus solides d'un monde. Beaucoup échouent aux épreuves.</p>
 <p><b>La transformation.</b> Pendant des années, on leur greffe une vingtaine d'organes : un deuxième cœur, un troisième poumon, un sang qui coagule aussitôt. Ces organes viennent du Primarque. Voilà pourquoi une légion se dit « fils » de son chef.</p>
@@ -305,14 +308,21 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <h2>Ceux qui servent</h2>
 <p class="lead">Les Space Marines gagnent les batailles. Tout le reste de l'Imperium fait tourner la guerre.</p>
 <div class="note"><strong>À retenir</strong><ul><li>L'Armée Impériale, c'est vous : des milliards d'humains ordinaires.</li><li>Le Mechanicum construit tout, et garde ses secrets.</li><li>Les psykers sont utiles, et surveillés de très près.</li></ul></div>
+<figure><img src="armee.webp" alt="Des soldats en manteau d'hiver avancent dans la neige à côté d'un char géant" loading="lazy"><figcaption>Un autre régiment de l'Armée Impériale, sur un monde de glace. Fan art : Gray-Skull.</figcaption></figure>
 <dl>
 <div><dt>L'Armée Impériale</dt><dd>Chaque monde rallié fournit des régiments, avec leurs traditions et leurs uniformes. Ils tiennent le terrain une fois les légions parties.</dd></div>
 <div><dt>La flotte</dt><dd>Des vaisseaux longs de plusieurs kilomètres, avec des équipages de milliers de personnes. Certaines familles y vivent depuis dix générations sans voir le sol.</dd></div>
 <div><dt>Les itérateurs</dt><dd>Les orateurs de la Vérité Impériale. Après la conquête, ce sont eux qui gagnent la paix.</dd></div>
 <div><dt>Les commémorateurs</dt><dd>Peintres, poètes et chroniqueurs envoyés avec les flottes pour raconter la Croisade. Les soldats les trouvent encombrants.</dd></div>
-<div><dt>Les Sœurs du Silence</dt><dd>Des guerrières qui ont fait vœu de ne plus parler. Leur présence éteint les pouvoirs psychiques. Elles traquent les psykers dangereux.</dd></div>
 </dl>
 <div class="duo r"><figure><img src="titans.webp" alt="Des Titans défilent devant une foule" loading="lazy"><figcaption>Des Titans défilent devant la foule. Artiste non identifié.</figcaption></figure><div><h3>Le Mechanicum et ses Titans</h3><p>Les prêtres-ingénieurs de Mars remplacent leur chair par du métal et vénèrent le Dieu-Machine. C'est la seule religion tolérée, car l'Empereur a besoin de leurs usines.</p><p>Leurs plus grandes œuvres sont les Titans, des machines de guerre hautes comme des tours. Un soldat peut servir toute sa vie sans en voir un.</p></div></div>
+<h3>Les skitarii</h3>
+<p>L'infanterie du Mechanicum. Des soldats dont les membres, les yeux et une partie du cerveau ont été remplacés. Ils ne discutent pas, ne fuient pas, et leurs armes irradient tout, eux compris.</p>
+<div class="pair"><figure><img src="skitarii.webp" alt="Un officier skitarii en robe rouge lève une arme à plasma" loading="lazy"><figcaption>Un officier skitarii et son arme à plasma. Artiste non identifié.</figcaption></figure><figure><img src="skitarii-arc.webp" alt="Un skitarii encapuchonné tient une arme électrique" loading="lazy"><figcaption>Un skitarii avec une arme à arc électrique. Artiste non identifié.</figcaption></figure></div>
+<h3>Les gardiens de Terra</h3>
+<p><b>Les Custodes</b> protègent l'Empereur en personne. Ils sont dix mille, et chacun est une œuvre unique. Même un Space Marine baisse le ton devant eux.</p>
+<p><b>Les Sœurs du Silence</b> ont fait vœu de ne plus parler. Leur simple présence éteint les pouvoirs psychiques. Elles traquent les psykers dangereux.</p>
+<div class="pair"><figure><img src="custodes.webp" alt="Un Custodes en armure dorée, plumet rouge, hallebarde en main" loading="lazy"><figcaption>Un Custodes et sa lance gardienne. Artiste non identifié.</figcaption></figure><figure><img src="soeur.webp" alt="Une Sœur du Silence, masque de métal et grande épée" loading="lazy"><figcaption>Une Sœur du Silence. Artiste non identifié.</figcaption></figure></div>
 <h3>Les psykers</h3>
 <p>Quelques humains naissent avec des pouvoirs : lire les pensées, voir l'avenir, déplacer des objets. Ils puisent cette force dans le Warp, et certains en perdent la raison. Sans eux, pas de messages entre les mondes. Mais depuis l'édit de Nikaea, il y a trois ans, les légions n'ont plus le droit de les employer au combat.</p>
 </div></section>
@@ -321,9 +331,10 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <h2>Les ennemis</h2>
 <p class="lead">La galaxie n'attendait pas le retour des humains.</p>
 <div class="note"><strong>À retenir</strong><ul><li>« Xenos » veut dire extraterrestre. L'Imperium les considère comme des ennemis.</li><li>Les orks sont les plus courants, et les plus bruyants.</li><li>Beaucoup d'adversaires de la Croisade sont simplement des humains qui ont dit non.</li></ul></div>
+<div class="duo"><figure><img src="ork.webp" alt="Un chef ork hurlant, casque à cornes et énorme pistolet" loading="lazy"><figcaption>Un chef de guerre ork. Illustration officielle, artiste non identifié.</figcaption></figure><div><h3>Les orks</h3><p>De grandes brutes vertes qui vivent pour se battre. Le plus gros commande. Leurs machines de ferraille ne devraient pas fonctionner, et fonctionnent quand même.</p><p>Leur empire d'Ullanor a été détruit il y a quatre ans, mais il en reste partout.</p></div></div>
+<div class="duo r"><figure><img src="eldar.webp" alt="Un chef eldar en armure rouge devant un portail de lumière" loading="lazy"><figcaption>Un chef eldar devant un portail. Illustration officielle, artiste non identifié.</figcaption></figure><div><h3>Les eldars</h3><p>Un peuple très ancien, élégant et déclinant. Ils voyagent par des portails que personne d'autre ne comprend, frappent vite et disparaissent.</p><p>Ils parlent par énigmes. On ne sait jamais s'ils aident ou s'ils se servent de vous.</p></div></div>
+<h3>Les autres menaces</h3>
 <dl>
-<div><dt>Les orks</dt><dd>De grandes brutes vertes qui vivent pour se battre. Leurs machines de ferraille ne devraient pas fonctionner, et fonctionnent quand même. Leur empire d'Ullanor a été détruit il y a quatre ans, mais il en reste partout.</dd></div>
-<div><dt>Les eldars</dt><dd>Un peuple très ancien, élégant et déclinant. Ils parlent par énigmes, frappent vite et disparaissent. On ne sait jamais s'ils aident ou s'ils se servent de vous.</dd></div>
 <div><dt>Les rangdans</dt><dd>Des conquérants venus du bord de la galaxie. Les repousser a coûté des dizaines de milliers d'Astartes. Les archives restent fermées.</dd></div>
 <div><dt>Les mondes rebelles</dt><dd>Des humains qui refusent l'Imperium : rois jaloux de leur trône, peuples attachés à leurs dieux, gens qui veulent qu'on les laisse tranquilles.</dd></div>
 <div><dt>Les technologies interdites</dt><dd>Sur certains mondes dorment encore des machines pensantes de l'ancien temps. On appelle le Mechanicum et on recule.</dd></div>
@@ -356,10 +367,10 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <p class="lead">Un hiver presque sans fin, des forêts de pins noirs, des lacs gelés. « La neige étouffe tout, sauf la parole donnée. »</p>
 <div class="note"><strong>À retenir</strong><ul><li>Ici, un serment vaut plus qu'un contrat et plus que l'or.</li><li>Sept maisons nobles tiennent sept citadelles.</li><li>Les Muets refusent l'Imperium. Ils attaquent plus souvent qu'avant.</li></ul></div>
 <div class="duo"><figure><img src="citadelle.webp" alt="Un chevalier devant les toits d'une citadelle" loading="lazy"><figcaption>Une citadelle pendant les six semaines d'été. Artiste non identifié.</figcaption></figure><div><h3>Une vie de citadelle</h3><p>Derrière les remparts, les maisons se serrent pour garder la chaleur. On vit du bois, de la chasse, des forges et des troupeaux rentrés dès la première neige. Chaque soir, une cloche sonne pour guider ceux qui sont encore dehors.</p><p>Les chevaliers portent toujours l'épée, mais leurs écuyers ont maintenant une radio. Les vieux trouvent cela triste. Les jeunes rêvent de l'astroport.</p></div></div>
-<h3>La parole avant l'or</h3>
-<p>Presque personne ne signe de contrat. On jure devant témoins, et le serment est gravé dans l'acier. Un homme qui trahit sa parole perd son nom, sa maison et le droit d'être enterré.</p>
+<div class="duo r"><figure><img src="serment.webp" alt="Des chevaliers et leurs seigneurs sur un pont enneigé, une forteresse sous la lune" loading="lazy"><figcaption>Des seigneurs et leur garde, une nuit de serment. Détail, artiste non identifié.</figcaption></figure><div><h3>La parole avant l'or</h3><p>Presque personne ne signe de contrat. On jure devant témoins, et le serment est gravé dans l'acier.</p><p>Un homme qui trahit sa parole perd son nom, sa maison et le droit d'être enterré.</p></div></div>
 <h3>Six semaines d'été</h3>
 <p>La neige recule, les routes s'ouvrent. On voyage, on se marie, on renouvelle ses serments. Le reste de l'année, on tient autour du feu.</p>
+<figure><img src="osterlinde.webp" alt="Une grande citadelle aux dômes dorés au-dessus d'une plaine enneigée" loading="lazy"><figcaption>Osterlinde, la plus riche des citadelles, vue depuis l'astroport. Artiste non identifié.</figcaption></figure>
 <h3>Ce que l'Imperium a apporté</h3>
 <p>Un astroport, des médecins, des fusils, et des mines de prométhium, le carburant qui chauffe les citadelles. L'hiver tue beaucoup moins qu'avant.</p>
 <div class="tale"><h3>« Le jour où le ciel s'est ouvert »</h3><p>J'avais douze ans. Une étoile est descendue derrière les pins, et la neige a fondu sous elle. Mon père a pris sa lance. Il tremblait.</p><p>Un géant gris est sorti. Il a regardé nos lances, puis il a posé son arme par terre. Il a dit, dans notre langue : « Nous sommes les Hérauts de l'Empereur. Vous n'êtes plus seuls. »</p><p>Deux maisons se sont battues quand même. Cela a duré une matinée. Au quarantième jour, les sept seigneurs ont juré. Cet hiver-là, pour la première fois, aucun enfant du village n'est mort de froid.</p><p>Soldat Ilse Brannt, 507e, huit ans plus tard</p></div>
@@ -386,6 +397,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <div class="duo"><figure><img src="heraut.webp" alt="Argel Tal, capitaine Word Bearer, en armure grise" loading="lazy"><figcaption>Argel Tal, capitaine de la 7e compagnie des Word Bearers. Fan art : emeraldforger (ArtStation).</figcaption></figure><div><h3>Des guerriers qui parlent</h3><p>Les autres légions gagnent les batailles et repartent. Les Word Bearers restent. Ils bâtissent des routes et des écoles, apprennent la langue, débattent avec les anciens.</p><p>Ils veulent qu'un monde <b>croie</b> en l'Imperium, pas seulement qu'il obéisse. Sur Veyrhald, où la parole vaut plus que l'or, ils ont tout de suite été compris.</p></div></div>
 <h3>Les reconnaître</h3>
 <p>Une armure gris granit, couverte de textes gravés, et des parchemins aux épaulières. Beaucoup se tatouent aussi des versets sur le crâne et le visage, comme leur Primarque.</p><p>Ils sont calmes, éloquents, et prennent le temps de parler aux gens. C'est rare chez les Astartes.</p>
+<div class="pair"><figure><img src="wb-bolter.webp" alt="Un Word Bearer en armure grise, bolter en main, XVII peint sur le genou" loading="lazy"><figcaption>Le livre en flammes et le XVII de la légion. Fan art : Nemris.</figcaption></figure><figure><img src="wb-officier.webp" alt="Un Word Bearer casqué, armure grise bordée d'or" loading="lazy"><figcaption>Deux Word Bearers, gris et or. Fan art : emeraldforger (ArtStation).</figcaption></figure></div>
 <h3>Pourquoi ce nom ?</h3>
 <p>La légion s'appelait autrefois Imperial Heralds, les Hérauts Impériaux. Elle a changé de nom en retrouvant son Primarque. Le capitaine Thaddon, lui, s'est présenté à vos seigneurs avec l'ancien titre. Il est resté.</p>
 <div class="duo r"><figure><img src="lorgar-visage.webp" alt="Visage de Lorgar couvert d'écritures, l'aigle impérial sur le front" loading="lazy"><figcaption>Lorgar, l'aigle impérial sur le front. Artiste non identifié.</figcaption></figure><div><h3>Lorgar, le fils qui croyait</h3><p>Leur Primarque a grandi sur Colchis, un monde de déserts et de temples. C'est un orateur plus qu'un guerrier.</p><p>Enfant, il rêvait d'un être doré venu du ciel. Quand l'Empereur est arrivé, il a cru voir un dieu.</p></div></div>
@@ -395,8 +407,9 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <div class="duo"><figure><img src="lorgar-ecrit.png" alt="Lorgar écrit à la plume devant une table couverte de parchemins" loading="lazy"><figcaption>Lorgar à sa table d'écriture. Artiste non identifié.</figcaption></figure><div><h3>La foi interdite</h3><p>Lorgar écrit autant qu'il parle. Sa légion a longtemps enseigné que l'Empereur était un dieu.</p><p>L'Empereur a fini par l'interdire, il y a une quarantaine d'années. Lorgar a obéi. <b>On évite d'aborder le sujet devant eux.</b></p></div></div>
 <div class="duo r"><figure><img src="lorgar-vitrail.png" alt="Lorgar en armure grise dans un vitrail, masse et encensoir en main" loading="lazy"><figcaption>Lorgar en vitrail. Artiste non identifié.</figcaption></figure><div><h3>Le Primarque en guerre</h3><p>Lorgar combat avec une lourde masse d'armes, Illuminarum.</p><p>Depuis l'interdiction, sa légion est devenue l'une des plus efficaces de la Croisade.</p></div></div>
 <figure class="wide top"><img src="lorgar.webp" alt="Le Primarque Lorgar en armure" loading="lazy"><figcaption>Lorgar Aurelian en armure. Illustration : Games Workshop, Warhammer Community.</figcaption></figure>
+<div class="duo"><figure><img src="refus.webp" alt="Des Word Bearers sur les marches d'un palais, face au dernier défenseur" loading="lazy"><figcaption>Un palais qui a dit non. Artiste non identifié.</figcaption></figure><div><h3>Quand un monde refuse</h3><p>Ils parlent d'abord, longtemps. Si la réponse reste non, ils cessent de parler.</p><p>Sur Veyrhald, deux maisons s'en souviennent. Cela a duré une matinée.</p></div></div>
 <h3>Ceux que vous croiserez</h3>
-<div class="duo"><figure><img src="chapelain.webp" alt="Un masque de crâne de chapelain" loading="lazy"><figcaption>Le masque de crâne des chapelains. Vos l'enlève toujours pour parler aux enfants. Détail d'une œuvre de Shandira, en noir et blanc.</figcaption></figure><div><h3>Capitaine Aurel Thaddon</h3><p>Né sur Terra, il compte parmi les plus anciens de sa légion. Droit, sévère, peu bavard. Il connaît le nom des soldats tombés pendant le ralliement.</p><h3 style="margin-top:26px">Chapelain Nahren Vos</h3><p>Né sur Colchis, le monde de Lorgar. Il veille sur le moral et les serments. Il visite les blessés, bénit les mariages d'un mot et ferme les yeux sur les vieilles prières des anciens. Le peuple l'adore.</p></div></div>
+<div class="duo"><figure><img src="chapelain.webp" alt="Un chapelain Word Bearer en armure Terminator, masque de crâne et masse en main" loading="lazy"><figcaption>Un chapelain et son masque de crâne. Vos enlève toujours le sien pour parler aux enfants. Fan art : emeraldforger (ArtStation).</figcaption></figure><div><h3>Capitaine Aurel Thaddon</h3><p>Né sur Terra, il compte parmi les plus anciens de sa légion. Droit, sévère, peu bavard. Il connaît le nom des soldats tombés pendant le ralliement.</p><h3 style="margin-top:26px">Chapelain Nahren Vos</h3><p>Né sur Colchis, le monde de Lorgar. Il veille sur le moral et les serments. Il visite les blessés, bénit les mariages d'un mot et ferme les yeux sur les vieilles prières des anciens. Le peuple l'adore.</p></div></div>
 </div></section>
 
 <section class="view" id="regiment"><div class="sheet">
@@ -410,6 +423,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <div><dt>Le fusil laser</dt><dd>Fabriqué en série, solide et facile à entretenir. Les soldats y fixent une lame de hallebarde, par tradition. Elle sert plus souvent qu'on ne croit.</dd></div>
 <div><dt>Le crâne ailé</dt><dd>L'insigne d'épaule. « Même mort, le serment vole jusqu'à son maître. »</dd></div>
 </dl>
+<div class="duo r"><figure><img src="capitaine.webp" alt="Un noble en armure d'acier à capuche de métal, sceaux de cire à l'épaule" loading="lazy"><figcaption>Un capitaine noble, ses serments scellés à l'épaule. Artiste non identifié.</figcaption></figure><div><h3>Vos officiers</h3><p>Les capitaines viennent des grandes maisons. Ils portent l'armure de leurs ancêtres, réparée par le Mechanicum, comme parfois leur propre corps.</p><p>Chaque sceau de cire rappelle une parole donnée. Comptez-les avant de discuter un ordre.</p></div></div>
 <h3>Qui commande ?</h3>
 <dl>
 <div><dt>Le colonel</dt><dd>Il dirige le régiment et répond au gouverneur impérial.</dd></div>
