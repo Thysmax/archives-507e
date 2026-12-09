@@ -107,12 +107,15 @@ footer{background:#101316;color:var(--dim);font-size:16px}
 #oath input{text-align:center}
 .cut{fill:none;stroke:#16191b;stroke-width:5;stroke-dasharray:250;stroke-dashoffset:250;transition:stroke-dashoffset .8s}
 .cut.on{stroke-dashoffset:0}
-#music{left:14px}
-#wind{right:14px}
-#yt{position:fixed;left:14px;bottom:68px;z-index:21;width:200px;height:200px;background:#0f1214;border:1px solid #6d7880;padding:5px;box-sizing:content-box}
-#yt[hidden]{display:none}
-#yt iframe{display:block;width:100%;height:100%;border:0}
-#wind,#music{position:fixed;bottom:14px;z-index:21;min-height:44px;padding:4px 16px;background:#101316;color:var(--ink);border:1px solid #66717a;cursor:pointer}
+#wind,#bar{position:fixed;bottom:14px;z-index:21;min-height:44px;background:#101316;color:var(--ink);border:1px solid #66717a}
+#wind{right:14px;padding:4px 16px;cursor:pointer}
+#bar{left:14px;display:flex;align-items:center}
+#bar button{width:44px;height:44px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+#bar button:hover,.tracks button:hover{color:#fff;background:#2b3236}
+#bar svg{width:20px;height:20px;margin:auto;display:block;fill:currentColor}
+#music[aria-pressed=true] .pl,#music[aria-pressed=false] .pa{display:none}
+#ti{width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+#vol{width:84px;min-height:44px;margin:0 14px 0 6px;accent-color:var(--wax)}
 [hidden]{display:none!important}
 /* mise en page : une grille 5/7, un rythme vertical, un cadre */
 :root{--gap:clamp(44px,6vw,76px);--col:clamp(28px,4.5vw,60px)}
@@ -171,13 +174,13 @@ main{flex:1}
 .lex{column-gap:var(--col)}
 .lex div{padding:13px 0}
 .tracks{list-style:none;padding:0;margin:20px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
-.tracks a{display:block;padding:13px 0;border-top:1px solid #66717a;text-decoration:none;height:100%}
-.tracks b{display:block}
-.tracks span{color:var(--dim);font-size:16px}
-.tracks a:hover b{text-decoration:underline}
+.tracks button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 8px;background:none;border:0;border-top:1px solid #66717a;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tracks span{color:var(--dim)}
+.tracks [aria-current]{background:#7d2419;color:#fff}
+.tracks [aria-current] span{color:#fff}
 .quiz{max-width:none}
 @media(max-width:860px){.three,.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.map,.open{grid-template-columns:minmax(0,1fr)}.open{gap:16px}.flags{grid-template-columns:repeat(3,minmax(0,1fr))}.houses div{width:calc(33.3% - 14px)}}
-@media(max-width:600px){.hero{display:block;padding-top:0}.hero img{position:static;width:calc(100% + 10vw);margin:0 -5vw;height:46vh;object-position:40% 12%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.hero .txt{width:100%}.five,.two,.three,.story,.tracks{grid-template-columns:minmax(0,1fr)}.flags{grid-template-columns:repeat(2,minmax(0,1fr))}.houses div{width:calc(50% - 10px)}figure,.framed{padding:7px}.wide img{aspect-ratio:3/2}.tale,.pan,.seal{padding:24px 20px}.story figure{order:0}.lex{columns:1}.time li{grid-template-columns:minmax(0,1fr);gap:6px;padding-inline:14px}}
+@media(max-width:600px){#ti,#vol{display:none}.hero{display:block;padding-top:0}.hero img{position:static;width:calc(100% + 10vw);margin:0 -5vw;height:46vh;object-position:40% 12%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.hero .txt{width:100%}.five,.two,.three,.story,.tracks{grid-template-columns:minmax(0,1fr)}.flags{grid-template-columns:repeat(2,minmax(0,1fr))}.houses div{width:calc(50% - 10px)}figure,.framed{padding:7px}.wide img{aspect-ratio:3/2}.tale,.pan,.seal{padding:24px 20px}.story figure{order:0}.lex{columns:1}.time li{grid-template-columns:minmax(0,1fr);gap:6px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -219,7 +222,7 @@ main{flex:1}
 <li><b>Votre monde a rejoint l'Imperium il y a huit ans</b>Presque sans combat. Depuis, il y a de la chaleur dans les citadelles et des vaisseaux dans le ciel.</li>
 <li><b>La guerre est presque gagnée</b>C'est l'âge d'or. Vos enfants connaîtront une galaxie en paix.</li>
 </ul>
-<div class="pan"><h3>Musique de lecture</h3><p id="mt">Le site joue sa propre musique d'orgue. Pour changer d'ambiance, ouvrez un de ces morceaux sur YouTube et revenez lire.</p><ul class="tracks"><li><a href="https://www.youtube.com/watch?v=iHZE7636OfM" target="_blank" rel="noopener"><b>Discordant Feast</b><span>Pavel Lipski, Broken Servitors Orchestra</span></a></li><li><a href="https://www.youtube.com/watch?v=qEhI1XM_OeM" target="_blank" rel="noopener"><b>Short Circuit in the Dark</b><span>P. Lipski, N. Filipovich</span></a></li><li><a href="https://www.youtube.com/watch?v=6_dS01sj2V0" target="_blank" rel="noopener"><b>Voices of Empyrean</b><span>Pavel Lipski</span></a></li><li><a href="https://www.youtube.com/watch?v=aQI8lzyvIjg" target="_blank" rel="noopener"><b>In the Darkness We Live</b><span>Nikolay Filipovich</span></a></li><li><a href="https://www.youtube.com/watch?v=_25eAN2fo14" target="_blank" rel="noopener"><b>Beyond the Nightmare</b><span>Bande originale de Rogue Trader</span></a></li><li><a href="https://www.youtube.com/watch?v=SxtN7iVArmc" target="_blank" rel="noopener"><b>Maiden World</b><span>Broojacker</span></a></li></ul><p><label for="mf">Ou jouez votre propre fichier à la place (il reste sur votre appareil)</label><br><input id="mf" type="file" accept="audio/*"></p><audio id="mus" controls loop hidden style="width:min(420px,100%)"></audio><p id="me" role="status"></p></div>
+<div class="pan"><h3>Musique de lecture</h3><p>Choisissez un morceau, les autres suivent.</p><ul class="tracks"><li><button data-src="night-vigil.mp3"><b>Night Vigil</b><span>4:48</span></button></li><li><button data-src="the-snow-queen.mp3"><b>The Snow Queen</b><span>3:40</span></button></li><li><button data-src="ancient-rite.mp3"><b>Ancient Rite</b><span>1:53</span></button></li><li><button data-src="lord-of-the-land.mp3"><b>Lord of the Land</b><span>3:06</span></button></li><li><button data-src="lost-frontier.mp3"><b>Lost Frontier</b><span>4:25</span></button></li><li><button data-src="gregorian-chant.mp3"><b>Gregorian Chant</b><span>3:14</span></button></li><li><button data-src="angevin.mp3"><b>Angevin</b><span>4:41</span></button></li><li><button data-src="heavy-heart.mp3"><b>Heavy Heart</b><span>4:57</span></button></li><li><button data-src="tempting-secrets.mp3"><b>Tempting Secrets</b><span>3:02</span></button></li></ul><p>Musique de Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), sous licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>.</p><p><label for="mf">Ou jouez votre propre fichier à la place (il reste sur votre appareil)</label><br><input id="mf" type="file" accept="audio/*"></p><audio id="mus" preload="none"></audio><p id="me" role="status"></p></div>
 <div class="seal"><h3>Un conseil avant de jouer</h3><p>Si vous découvrez Warhammer, ne lisez ni wiki ni vidéo avant la campagne. Votre personnage ignore l'avenir, et le découvrir en jeu sera bien meilleur. Tout ce qu'il vous faut est ici.</p></div>
 </div></div>
 </section>
@@ -342,8 +345,7 @@ main{flex:1}
 </div></section>
 </main>
 <footer class="band" style="padding-block:24px 76px"><div class="wrap">Campagne Arma 3 entre amis. Veyrhald, le 507e, Thaddon et Vos sont inventés pour l'occasion. Les illustrations appartiennent à leurs auteurs. Site de fans non officiel, Warhammer appartient à Games Workshop. <button class="link" id="again">Revoir le serment</button></div></footer>
-<div id="yt" hidden></div>
-<button id="music" aria-pressed="false">Écouter la musique</button>
+<div id="bar" role="group" aria-label="Musique"><button id="music" aria-label="Musique" aria-pressed="false"><svg class="pl" viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg><svg class="pa" viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button><span id="ti"></span><button id="nx" aria-label="Morceau suivant"><svg viewBox="0 0 20 20"><path d="M3 2l10 8-10 8zM14 2h3v16h-3z"/></svg></button><input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Volume de la musique"></div>
 <button id="wind" aria-pressed="false">Écouter le vent</button>
 
 <script>
@@ -362,36 +364,34 @@ wind=a.createGain();wind.gain.value=0;wind.connect(a.destination);
 [['lowpass',260,.5,.9,90,.07,.3],['bandpass',620,5,.8,260,.09,.5],['bandpass',1150,11,.5,420,.053,.4]].forEach(([type,freq,q,vol,sweep,rate,gust],i)=>{const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),l=a.createOscillator(),lf=a.createGain(),lg=a.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=1-i*.13;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;l.frequency.value=rate;lf.gain.value=sweep;lg.gain.value=gust;l.connect(lf).connect(f.frequency);l.connect(lg).connect(g.gain);s.connect(f).connect(g).connect(wind);s.start(0,i*2);l.start()})}
 wind.gain.setTargetAtTime(on?.14:0,a.currentTime,on?1.5:.3);$('#wind').setAttribute('aria-pressed',on);$('#wind').textContent=on?'Couper le vent':'Écouter le vent'}catch{}};
 $('#wind').onclick=e=>blow(e.currentTarget.getAttribute('aria-pressed')!=='true');
-/* musique : orgue et cloches originaux, ou le fichier du visiteur s'il en a choisi un */
-let synth,timer,bar=0,mu;const mus=$('#mus');
-const label=on=>{$('#music').setAttribute('aria-pressed',on);$('#music').textContent=on?'Couper la musique':'Écouter la musique'};
-const hz=n=>440*2**((n-69)/12),CH=[[38,50,57,62,65],[34,50,58,62,65],[31,50,55,58,67],[33,49,57,61,64]],ME=[74,77,76,69,74,70,67,73];
-const voice=(type,n,t,len,vol,att)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(n);o.detune.value=Math.random()*14-7;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setTargetAtTime(0,t+Math.max(att,len-3),att<.1?1.1:1.2);o.connect(g).connect(synth.bus);o.start(t);o.stop(t+len+5)};
-const chord=()=>{const t=ac.currentTime+.1;CH[bar%4].forEach((n,i)=>{voice('sawtooth',n,t,9,i?.035:.07,3);voice('sawtooth',n,t,9,i?.035:.07,3)});if(bar>1){voice('triangle',ME[bar%8],t+2,3,.09,.02);if(bar%2)voice('triangle',ME[(bar+3)%8],t+5,3,.06,.02)}bar++};
-const organ=on=>{try{const a=audio();if(!synth){const out=a.createGain(),lp=a.createBiquadFilter(),rv=a.createConvolver(),wet=a.createGain(),ir=a.createBuffer(2,a.sampleRate*4,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}rv.buffer=ir;wet.gain.value=.8;lp.type='lowpass';lp.frequency.value=850;out.gain.value=0;lp.connect(out);lp.connect(rv).connect(wet).connect(out);out.connect(a.destination);synth={bus:lp,out}}
-synth.out.gain.setTargetAtTime(on?1.1:0,a.currentTime,on?1:.3);clearInterval(timer);if(on){chord();timer=setInterval(chord,8000)}}catch{}};
-// lecteur YouTube : seulement hors de Claude, qui affiche la page dans un cadre et bloque YouTube
-const YT=top===window,ids=[...$$('.tracks a')].map(a=>a.href.split('v=')[1]);
-const yt=(on,id)=>{const b=$('#yt'),v=b.firstChild;b.hidden=!on;if(on&&(id||!v)){const k=id?ids.indexOf(id):0,l=[...ids.slice(k),...ids.slice(0,k)];b.innerHTML=`<iframe title="Lecteur YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${l[0]}?autoplay=1&loop=1&rel=0&enablejsapi=1&playlist=${l.slice(1).concat(l[0])}"></iframe>`}else if(v)v.contentWindow.postMessage(JSON.stringify({event:'command',func:on?'playVideo':'pauseVideo',args:[]}),'*')};
-if(YT){$('#mt').textContent='Choisissez un morceau : il se lance dans le lecteur en bas à gauche, et les autres suivent.';$$('.tracks a').forEach((a,i)=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();mus.pause();yt(true,ids[i]);label(true)})}
-const play=on=>{if(YT)yt(on&&!mu);if(mu){organ(false);on?mus.play().catch(()=>{if(!mus.error)$('#me').textContent='Appuyez sur lecture pour lancer la musique.'}):mus.pause()}else if(!YT)organ(on);label(on)};
-const begin=()=>{blow(true);play(true)};
-$('#music').onclick=e=>play(e.currentTarget.getAttribute('aria-pressed')!=='true');
-mus.onplay=()=>label(true);mus.onpause=()=>label(false);
+/* musique : la liste du site, ou le fichier du visiteur s'il en a choisi un */
+let mu,cur=0;const mus=$('#mus'),T=$$('.tracks button');
+const label=on=>$('#music').setAttribute('aria-pressed',on);
+const load=(src,title,i)=>{$('#me').textContent='';mus.src=src;mus.loop=i<0;$('#ti').textContent=title;T.forEach((b,k)=>k===i?b.setAttribute('aria-current',true):b.removeAttribute('aria-current'))};
 const idb=(mode,fn)=>new Promise((ok,ko)=>{const q=indexedDB.open('v507',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=ko;q.onsuccess=()=>{const x=fn(q.result.transaction('f',mode).objectStore('f'));x.onsuccess=()=>ok(x.result);x.onerror=ko}});
-const use=x=>{if(mu)URL.revokeObjectURL(mu);mu=URL.createObjectURL(x);$('#me').textContent='';mus.src=mu;mus.volume=.6;mus.hidden=false};
-$('#mf').onchange=e=>{const x=e.target.files[0];if(!x)return;use(x);play(true);try{idb('readwrite',o=>o.put(x,'m')).catch(()=>{})}catch{}};
-mus.onerror=()=>{if(!mu)return;URL.revokeObjectURL(mu);mu=null;mus.hidden=true;$('#me').textContent='Ce fichier ne peut pas être lu. Essayez un MP3.';try{idb('readwrite',o=>o.delete('m')).catch(()=>{})}catch{}play(true)};
-(async()=>{try{const x=await idb('readonly',o=>o.get('m'));if(x&&!mu){const on=$('#music').getAttribute('aria-pressed')==='true';use(x);if(on)play(true)}}catch{}})();
+const keep=x=>{try{idb('readwrite',o=>x?o.put(x,'m'):o.delete('m')).catch(()=>{})}catch{}};
+const pick=i=>{cur=i%T.length;if(mu){URL.revokeObjectURL(mu);mu=null;$('#mf').value='';keep()}load(T[cur].dataset.src,T[cur].firstChild.textContent,cur)};
+const use=x=>{if(mu)URL.revokeObjectURL(mu);mu=URL.createObjectURL(x);load(mu,x.name||'Votre fichier',-1)};
+const play=on=>on?mus.play().catch(()=>label(!mus.paused)):mus.pause();
+const begin=()=>{blow(true);play(true)};
+pick(0);mus.volume=.5;
+mus.onplay=()=>label(true);mus.onpause=()=>label(false);mus.onended=()=>{pick(cur+1);play(true)};
+mus.onerror=()=>{label(false);if(mu){pick(0);play(true);$('#me').textContent='Ce fichier ne peut pas être lu. Essayez un MP3.'}else $('#me').textContent='Ce morceau ne se charge pas. Essayez le suivant.'};
+$('#music').onclick=()=>play(mus.paused);
+$('#nx').onclick=()=>{pick(mu?0:cur+1);play(true)};
+$('#vol').oninput=e=>mus.volume=e.target.value;
+T.forEach((b,i)=>b.onclick=()=>{pick(i);play(true)});
+$('#mf').onchange=e=>{const x=e.target.files[0];if(!x)return;use(x);play(true);keep(x)};
+(async()=>{try{const x=await idb('readonly',o=>o.get('m'));if(x&&!mu){const on=!mus.paused;use(x);if(on)play(true)}}catch{}})();
 /* serment */
 const says=['« À mon seigneur, qui m\'a nourri. »','« À Veyrhald, qui m\'a vu naître. »','« À l\'Empereur, par la voix de Ses Hérauts. »'],next=['Graver le deuxième serment','Graver le troisième serment','Rejoindre le 507e'];
-let step=0;const rest=$$('header,main,footer,#wind,#music,#yt');
+let step=0;const rest=$$('header,main,footer,#wind,#bar');
 const hello=()=>{const n=store.get();$('#hi').textContent=n&&n!=='-'?'Bienvenue, soldat '+n+'.':'Bienvenue, soldat.'};
 const open=()=>{step=0;$$('.cut').forEach(c=>c.classList.remove('on'));$('#nom').hidden=false;$('#ol').textContent='Sur Veyrhald, une promesse se grave dans l\'acier. Quel est votre nom ?';$('#ob').textContent='Graver le premier serment';$('#oath').hidden=false;rest.forEach(x=>x.inert=true)};
 const close=()=>{$('#oath').hidden=true;rest.forEach(x=>x.inert=false);hello()};
 $('#of').onsubmit=e=>{e.preventDefault();if(step===3)return close();if(!step)begin();if(!step){store.set($('#nom').value.trim()||'-');$('#nom').hidden=true}$$('.cut')[step].classList.add('on');$('#ol').textContent=says[step];$('#ob').textContent=next[step];step++;clang()};
 $('#skip').onclick=()=>{if(!store.get())store.set('-');close();begin()};$('#again').onclick=open;
-if(store.get()){close();addEventListener('click',e=>{if(!e.target.closest('#wind,#music,#mf,#mus,#again'))begin()},{once:true})}else open();
+if(store.get()){close();addEventListener('click',e=>{if(!e.target.closest('#wind,#bar,.tracks,#mf,#again'))begin()},{once:true})}else open();
 /* carte */
 let seed=507;const R=()=>(seed=seed*16807%2147483647)/2147483647;
 let g='<rect width="620" height="520" fill="#0c0f12"/>';
