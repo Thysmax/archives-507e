@@ -75,6 +75,7 @@ figcaption{padding:9px 8px 3px;color:#e4e8e9;font-size:16px;line-height:1.35;tex
 .duo h3:first-child{margin-bottom:8px}
 .duo p:last-child{margin-bottom:0}
 .scroll{overflow-x:auto;background:#fff}
+.scroll svg{display:block;width:100%}
 .map{position:relative}
 .pin{position:absolute;left:49%;top:25%;display:flex;align-items:center;gap:7px;translate:-9px -50%;font:700 25px/1 var(--head);color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 0 8px #000}
 .pin::before{content:"";width:18px;height:18px;background:#e0412f;border:2px solid #fff;rotate:45deg}
@@ -187,7 +188,7 @@ dialog{padding:22px}
 dialog>div{grid-template-columns:84px minmax(0,1fr);gap:16px}
 dialog h3{font-size:31px}
 dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
-.scroll img{width:1000px;max-width:none}
+.scroll img,.scroll svg{width:1000px;max-width:none}
 .wide img{aspect-ratio:3/2}
 .tale{padding:24px 20px}
 #hero{display:block}
@@ -207,7 +208,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <nav id="nav" aria-label="Sommaire">
 <a class="home" href="#accueil">Archives du 507e</a>
 <div><b>L'Imperium</b><a href="#croisade">La Grande Croisade</a><a href="#galaxie">La galaxie</a><a href="#marines">Les Space Marines</a><a href="#legions">Les dix-huit légions</a><a href="#armee">L'Armée et la flotte</a><a href="#forces">Ceux qui servent</a><a href="#xenos">Les ennemis</a><a href="#histoire">Chronologie</a></div>
-<div><b>Veyrhald</b><a href="#veyrhald">Le monde des serments</a><a href="#maisons">Les sept maisons</a><a href="#herauts">Les Hérauts</a></div>
+<div><b>Veyrhald</b><a href="#veyrhald">Le monde des serments</a><a href="#carte">La carte</a><a href="#maisons">Les sept maisons</a><a href="#herauts">Les Hérauts</a></div>
 <div><b>Le soldat</b><a href="#regiment">Le 507e régiment</a><a href="#jouer">Bien jouer</a><a href="#lexique">Lexique</a></div>
 </nav></div></header>
 
@@ -409,6 +410,31 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <p>Une forêt où le vent ne fait pas de bruit. Les chasseurs n'y vont pas. Simple superstition, disent les instructeurs.</p>
 </div></section>
 
+<section class="view" id="carte"><div class="sheet">
+<h2>La carte de Veyrhald</h2>
+<p class="lead">Les terres des sept maisons, telles que les arpenteurs du régiment les connaissent.</p>
+<figure><div class="scroll" tabindex="0" role="region" aria-label="Carte de Veyrhald, à faire défiler sur petit écran"><svg viewBox="0 0 1000 780" role="img" aria-label="Carte : Morhen au nord, Eskeldr au nord-ouest, Hallbrand et les mines au nord-est, Varnholt au centre, Tervik et ses lacs au sud-ouest, Grauwald et la Sylve Sourde à l'est, Osterlinde, la garnison et l'astroport au sud"></svg></div><figcaption>Les routes sont en rouge. Elles disparaissent sous la neige, sauf pendant les six semaines d'été.</figcaption></figure>
+<h3>Les citadelles</h3>
+<dl>
+<div><dt>Varnholt</dt><dd>Au centre, au croisement des routes. Les sept seigneurs s'y réunissent, et chacun y a sa chaise.</dd></div>
+<div><dt>Morhen</dt><dd>La plus au nord. On y porte les morts de toutes les maisons, en traîneau.</dd></div>
+<div><dt>Eskeldr</dt><dd>Entre montagne et forêt. On la trouve surtout si ses chasseurs veulent bien vous y mener.</dd></div>
+<div><dt>Hallbrand</dt><dd>Au pied des Dents du Nord. La fumée de ses forges se voit à une journée de marche.</dd></div>
+<div><dt>Tervik</dt><dd>Au bord des lacs. L'hiver, la route la plus courte passe sur la glace. Demandez avant.</dd></div>
+<div><dt>Osterlinde</dt><dd>Au sud, sous ses dômes dorés. La seule citadelle où les rues sont éclairées la nuit.</dd></div>
+<div><dt>Grauwald</dt><dd>La dernière lumière avant la Sylve Sourde. Ses portes ferment au coucher du soleil, sans exception.</dd></div>
+</dl>
+<h3>Les autres lieux</h3>
+<dl>
+<div class="now"><dt>La garnison</dt><dd>Votre caserne, entre Osterlinde et l'astroport. Lits durs, soupe chaude.</dd></div>
+<div><dt>L'astroport</dt><dd>Une plaine de béton gris. Tout ce qui vient des étoiles passe par là.</dd></div>
+<div><dt>Les mines</dt><dd>On y tire le prométhium qui chauffe les citadelles. Les convois sont escortés.</dd></div>
+<div><dt>La Sylve Sourde</dt><dd>Aucune route n'y entre. Les arpenteurs ont dessiné la lisière et sont rentrés.</dd></div>
+</dl>
+<h3>Se déplacer</h3>
+<p>À pied, comptez environ quatre jours de Varnholt à Osterlinde, et le double en pleine tempête. Un transport du régiment met quelques heures. S'il tombe en panne, restez près de lui : on cherche toujours le véhicule en premier.</p>
+</div></section>
+
 <section class="view" id="maisons"><div class="sheet">
 <h2>Les sept maisons</h2>
 <p class="lead">Votre soldat vient de l'une des sept citadelles, noble ou non. Choisissez la sienne avant la première partie.</p>
@@ -560,7 +586,46 @@ const M=[
 ['Tervik','Pêcheurs des lacs gelés. Joyeux et bruyants.','#2f6f93','<path d="M0 34q12-12 25 0t25 0 25 0 25 0v14q-13 12-25 0t-25 0-25 0-25 0zM0 70q12-12 25 0t25 0 25 0 25 0v14q-13 12-25 0t-25 0-25 0-25 0z" fill="#e8ebec"/>'],
 ['Osterlinde','Riches, élégants, proches de l\'astroport.','#c39a3c','<path d="M50 0h50v56H50zM0 56h50v64H0z" fill="#741b17"/>'],
 ['Grauwald','Gardiens de la lisière. Ils perdent des hommes chaque hiver.','#6b4b6e','<path d="M50 14l17 28H58l16 25H62l17 25H56v14H44V92H21l17-25H26l16-25H33z" fill="#e8ebec"/>']];
-$('#houses').innerHTML=M.map((m,i)=>`<div><svg viewBox="-3 -3 106 126" aria-hidden="true"><clipPath id="s${i}"><path d="M0 0h100v56q0 44-50 64Q0 100 0 56z"/></clipPath><g clip-path="url(#s${i})"><path d="M0 0h100v120H0z" fill="${m[2]}"/>${m[3]}<path d="M0 0h50v120H0z" fill="#fff" opacity=".1"/></g><path d="M0 0h100v56q0 44-50 64Q0 100 0 56z" fill="none" stroke="#252b2f" stroke-width="5"/></svg><b>${m[0]}</b>${m[1]}</div>`).join('');
+const shield=(i,k)=>`<clipPath id="${k+i}"><path d="M0 0h100v56q0 44-50 64Q0 100 0 56z"/></clipPath><g clip-path="url(#${k+i})" stroke="none"><path d="M0 0h100v120H0z" fill="${M[i][2]}"/>${M[i][3]}<path d="M0 0h50v120H0z" fill="#fff" opacity=".1"/></g><path d="M0 0h100v56q0 44-50 64Q0 100 0 56z" fill="none" stroke="#252b2f" stroke-width="5"/>`;
+$('#houses').innerHTML=M.map((m,i)=>`<div><svg viewBox="-3 -3 106 126" aria-hidden="true">${shield(i,'s')}</svg><b>${m[0]}</b>${m[1]}</div>`).join('');
+/*CARTE*/
+/* carte de Veyrhald : dessinée au chargement, toujours identique (hasard à graine fixe) */
+{let seed=507;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const C=[[470,322,0],[222,206,1],[735,232,2],[506,122,3],[262,500,4],[474,640,5],[762,452,6]];
+const pine=(x,y,s,c)=>`<path d="M${x} ${y-26*s}l${7*s} ${11*s}h${-3*s}l${6*s} ${9*s}h${-8*s}v${5*s}h${-4*s}v${-5*s}h${-8*s}l${6*s} ${-9*s}h${-3*s}z" fill="${c}"/>`;
+const peak=(x,y,s)=>`<path d="M${x-34*s} ${y}l${20*s} ${-32*s} ${7*s} ${6*s} ${13*s} ${-26*s} ${30*s} ${52*s}" fill="#dedccf" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round"/><path d="M${x+6*s} ${y-52*s}l${30*s} ${52*s}h${-22*s}l${-9*s} ${-16*s} ${5*s} ${-11*s}z" fill="#2b2a26" opacity=".55"/>`;
+const water='fill="#a9b9bd" stroke="#34454b" stroke-width="2"';
+const lakes=['M120 536q30-26 76-12 34 10 30 34t-52 28q-58 2-64-18-6-18 10-32z','M300 574q34-20 70-4 22 12 8 30t-50 14q-46-6-28-40z','M346 462q22-14 42-2t-4 26q-30 10-42-4-6-10 4-20z'];
+const sea='M0 0H92q-18 44 8 78t-6 70q-34 30-14 72t-6 74q-34 34-16 74t-6 82q-22 40 4 76t-8 70q-16 44 10 84T60 790H0z';
+const roads=['M470 345Q478 480 474 630','M470 322Q360 300 222 224','M470 318Q500 230 506 140','M480 328Q620 300 735 250','M462 350Q360 420 268 494','M490 345Q640 380 752 450','M480 650Q560 690 640 668','M742 240Q800 220 846 190','M480 636Q540 590 600 566'];
+// zones à garder libres : x, y, demi-largeur, demi-hauteur
+const free=[...C.map(c=>[c[0],c[1]+16,74,66]),[654,676,84,46],[612,560,88,46],[868,172,66,48],[170,566,92,62],[340,590,66,46],[366,474,46,34],[112,700,130,66],[905,706,66,66],[500,735,120,26]];
+const pts=roads.map(d=>{const n=d.match(/\d+/g).map(Number);return Array.from({length:13},(_,i)=>{const t=i/12,u=1-t;return[u*u*n[0]+2*u*t*n[2]+t*t*n[4],u*u*n[1]+2*u*t*n[3]+t*t*n[5]]})}).flat();
+const ok=(x,y,r=15)=>!free.some(f=>Math.abs(x-f[0])<f[2]&&Math.abs(y-f[1])<f[3])&&!pts.some(p=>Math.hypot(p[0]-x,p[1]+8-y)<r);
+const it=[];
+const woods=(cx,cy,rx,ry,n,c,s)=>{while(n--){const a=rnd()*6.28,r=Math.sqrt(rnd()),x=Math.round(cx+Math.cos(a)*r*rx),y=Math.round(cy+Math.sin(a)*r*ry);if(x>112&&x<975&&y>45&&y<735&&ok(x,y))it.push([y,pine(x,y,s*(.85+rnd()*.35),c)])}};
+[[330,90,1],[392,66,.9],[620,84,1],[680,112,1.15],[640,160,.9],[772,96,1.2],[830,102,1],[900,96,1.25],[950,150,1],[945,230,1.15],[905,268,.9],[160,110,1],[215,92,1.2],[275,118,.9],[145,290,.9],[590,66,.8],[940,320,.9]].forEach(p=>{if(ok(p[0],p[1],20))it.push([p[1],peak(...p)])});
+woods(300,300,170,110,120,'#4b544a',.8);woods(600,400,130,90,80,'#4b544a',.8);woods(390,170,90,60,36,'#4b544a',.8);woods(230,400,110,50,44,'#4b544a',.8);woods(360,690,130,50,34,'#4b544a',.8);woods(640,480,100,60,36,'#4b544a',.8);woods(800,340,120,50,44,'#4b544a',.8);woods(820,680,90,50,26,'#4b544a',.8);
+['#0f1514','#1c2624','#2c3836'].forEach(c=>woods(888,545,94,112,75,c,1.15));
+it.sort((a,b)=>a[0]-b[0]);
+const t=(x,y,s,txt,x2='')=>`<text x="${x}" y="${y}" font-size="${s}" ${x2}>${txt}</text>`;
+const town=(x,y,i)=>`<path d="M${x-40} ${y+12}v-40h6v-7h6v7h5v-7h6v13h8v-26l9-13 9 13v26h8v-13h6v7h5v-7h6v7h6v40z" fill="#8d918b" stroke="#2b2a26" stroke-width="2"/><g transform="translate(${x-15} ${y-20}) scale(.3)">${shield(i,'k')}</g>${t(x,y+42,31,M[i][0])}`;
+$('#carte svg').innerHTML=`<defs><filter id="ink" x="0" y="0" width="1" height="1"><feTurbulence baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><filter id="vel" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .18 1.5 0 0 0 -.55"/></filter></defs>
+<path d="M0 0h1000v780H0z" fill="#d6d2c2"/><path d="M0 0h1000v780H0z" filter="url(#vel)"/>
+<g filter="url(#ink)"><path d="${sea}" ${water}/>${[0,1,2,3,6,7,8].map(i=>`<path d="M${14+i%2*16} ${70+i*76}q8-7 16 0t16 0" fill="none" stroke="#34454b" stroke-width="2"/>`).join('')}
+${lakes.map(d=>`<path d="${d}" ${water}/>`).join('')}<path d="M336 474Q290 470 226 540M400 110Q420 240 396 330T380 460M84 560L118 556M336 612Q330 690 350 790" fill="none" stroke="#5d7880" stroke-width="4" stroke-linecap="round"/>
+${roads.map(d=>`<path d="${d}" fill="none" stroke="#741b17" stroke-width="3" stroke-dasharray="10 7"/>`).join('')}${it.map(i=>i[1]).join('')}</g>
+<g text-anchor="middle" fill="#191b1c" font-family="'Grenze Gotisch',serif" font-weight="700" stroke="#d6d2c2" stroke-width="5" paint-order="stroke" stroke-linejoin="round">
+${C.map(c=>town(...c)).join('')}
+<g stroke="#2b2a26" stroke-width="2" paint-order="normal"><path d="M622 664h64v-8h-12l-6-12h-28l-6 12h-12z" fill="#8d918b"/><path d="M654 600l9 18v22h-18v-22z" fill="#e8ebec"/><path d="M580 566v-24h10v-8h8v8h28v-8h8v8h10v24z" fill="#741b17"/><path d="M612 534v-26l20 7-20 8" fill="#741b17"/><path d="M842 178v-22l12-10 12 10v22zM874 178l8-40h8l8 40M878 158h16" fill="#8d918b"/></g>
+${t(654,692,23,'Astroport')}${t(612,592,23,'Garnison du 507e','fill="#741b17"')}${t(868,202,23,'Mines de prométhium')}
+${t(170,564,20,'Lac du Grand Gel','fill="#22383f" stroke="#a9b9bd"')}${t(882,562,30,'La Sylve Sourde','fill="#e8ebec" stroke="#141a1a" stroke-width="8"')}
+${t(36,400,26,'Mer Blanche','fill="#22383f" stroke="none" transform="rotate(-90 36 400)"')}${t(806,42,23,'Les Dents du Nord')}
+${t(540,754,38,'Veyrhald, les terres jurées')}
+<path d="M120 738h160M120 730v16M200 730v16M280 730v16" stroke="#191b1c" stroke-width="3" fill="none"/>${t(200,722,20,'Deux jours de marche')}</g>
+<g transform="translate(905 712)" stroke="#191b1c" stroke-width="2"><circle r="36" fill="none"/><path d="M0-46L9 0 0 46-9 0z" fill="#191b1c"/><path d="M0-46L9 0H-9z" fill="#741b17"/><path d="M-36 0h72"/></g><text x="905" y="658" text-anchor="middle" font-size="24" font-weight="700" font-family="'Grenze Gotisch',serif">N</text>
+<path d="M12 12h976v756H12z" fill="none" stroke="#2b2a26" stroke-width="3"/><path d="M19 19h962v742H19z" fill="none" stroke="#2b2a26"/>`}
+/*FIN*/
 
 /* lexique */
 const X=[['Armée Impériale','Les soldats humains de l\'Imperium. C\'est vous.'],['Astartes','L\'autre nom des Space Marines.'],['Astronomican','Le phare psychique de Terra, qui guide les vaisseaux dans le Warp.'],['Astropathe','Psyker capable d\'envoyer des messages par la pensée d\'un monde à l\'autre.'],['Bolter','L\'arme des Space Marines. Il tire de petits obus explosifs.'],['Céramite','Le matériau très résistant des armures d\'Astartes.'],['Champ de Geller','La protection d\'un vaisseau dans le Warp.'],['Chapelain','Chez les Word Bearers, gardien du moral et des serments.'],['Citadelle','Château fortifié d\'une des sept maisons de Veyrhald.'],['Colchis','Monde d\'origine de Lorgar.'],['Commémorateur','Artiste ou chroniqueur envoyé avec les flottes.'],['Custodes','Les dix mille gardes de l\'Empereur.'],['Dreadnought','Marcheur blindé piloté par un Space Marine trop blessé pour se battre autrement.'],['Grande Croisade','La guerre de deux siècles qui réunit les mondes humains.'],['Imperium','L\'empire de l\'humanité.'],['Itérateur','Orateur chargé d\'enseigner la Vérité Impériale.'],['Longue Nuit','Les cinq mille ans pendant lesquels les mondes humains ont été coupés les uns des autres.'],['Maître de Guerre','Commandant suprême des armées. Titre porté par Horus.'],['Mechanicum','Les prêtres-ingénieurs de Mars.'],['Navigator','Humain à trois yeux qui pilote les vaisseaux dans le Warp.'],['Primarque','Un des fils de l\'Empereur, chef d\'une légion.'],['Prométhium','Carburant. Chauffage, moteurs, lance-flammes.'],['Psyker','Humain doté de pouvoirs mentaux.'],['Ralliement','Moment où un monde rejoint l\'Imperium, de gré ou de force.'],['Segmentum','Une des cinq grandes régions de la galaxie. La vôtre est Obscurus.'],['Terminator','Space Marine en armure très lourde.'],['Terra','La Terre.'],['Titan','Machine de guerre géante, haute comme une tour.'],['Vox','La radio.'],['Warp','Dimension traversée par les vaisseaux.'],['Xenos','Extraterrestre.']];
