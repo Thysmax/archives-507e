@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archives du 507e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : archive de garnison, solennelle et accueillante
+   IDEA le livre d'instruction remis aux recrues après leur serment, gravé dans l'acier
+   PICTURE le soldat du 507e dans la neige, puis la cuirasse que l'on grave soi-même
+   COLOUR acier nuit, gris neige, rouge de cire à cacheter
+   TYPE Grenze Gotisch + Alegreya Sans
+   LAYOUT image pleine hauteur fondue dans la brume ; sur téléphone image, titre, texte */
+:root{color-scheme:dark;--bg:#15181b;--pan:#1f2428;--line:#3b4349;--ink:#e6eaec;--dim:#aab4ba;--wax:#c8402f;--snow:#f4f7f8;--head:'Grenze Gotisch',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;color:var(--ink);font:18px/1.55 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0 0 .45em;color:var(--snow);text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}
+h3{font-size:27px}
+p{margin:0 0 1em;max-width:66ch}
+b{color:var(--snow)}
+a{color:var(--snow)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--wax);outline-offset:2px}
+#pines,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#pines{z-index:-2}
+#snow{z-index:5}
+.wrap{max-width:1180px;margin:auto}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.top{position:sticky;top:0;z-index:20;background:#101316;border-bottom:1px solid var(--line)}
+.top nav{display:flex;overflow-x:auto;padding:0 max(5vw,8px);scrollbar-width:none}
+.top a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 13px;color:var(--dim);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+.top a:hover{color:#fff}
+.top a.on{color:#fff;border-color:var(--wax)}
+.view{display:none}
+.view.on{display:block;animation:in .4s}
+.view:not(#accueil),#accueil>.band:not(.hero),footer{position:relative;z-index:6}
+.view:not(#accueil){background:#15181bec;min-height:70vh}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.hero{position:relative;background:linear-gradient(100deg,#202427,#4b5053 55%,#6d7173);min-height:min(82vh,760px);display:flex;align-items:center;overflow:hidden}
+.hero img{position:absolute;right:0;top:0;height:100%;width:56%;object-fit:cover;object-position:40% 18%;-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+.hero .txt{position:relative;z-index:6;width:min(48%,560px)}
+h1{font-size:clamp(50px,7vw,92px)}
+.lead{font-size:21px;color:#eef1f2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;background:#b23526;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#cb4333}
+.link{background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
+.five{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.five li{padding:18px 0;border-top:1px solid var(--line)}
+.five b{display:block;font:500 25px/1.15 var(--head);margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 52px;margin-top:36px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.pan{background:var(--pan);border:1px solid var(--line);padding:22px 24px}
+.pan p:last-child{margin:0}
+.seal{background:#7d2419;color:#fff;padding:22px 26px;margin-top:36px}
+.seal p{margin:0;max-width:80ch}
+svg{display:block;width:100%;height:auto}
+svg text{font:500 17px 'Alegreya Sans',sans-serif;fill:var(--ink)}
+.map{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:24px}
+.pt{cursor:pointer}
+.pt circle:first-child{fill:transparent}
+.pt.on .dot{fill:var(--wax);stroke:#fff;stroke-width:3}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pick button,.quiz button{min-height:46px;padding:6px 16px;background:var(--pan);border:1px solid #66717a;color:var(--ink);cursor:pointer;text-align:left}
+.pick button.on{background:var(--snow);color:#15181b}
+.leg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;margin-top:20px}
+.leg div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.leg i{height:42px;border:1px solid #8b959c;clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)}
+.leg small,.lex dd,.dim{color:var(--dim);font-size:16px}
+.leg small{display:block;line-height:1.3}
+.leg .me b{text-decoration:underline 2px var(--wax);text-underline-offset:4px}
+.time{list-style:none;padding:0;margin:26px 0}
+.time li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.time time{font:700 27px/1.05 var(--head);color:var(--snow)}
+.time p{margin:0}
+.time .now{background:#7d2419;padding-inline:18px;margin-inline:-18px}
+.lex{columns:2;column-gap:48px;margin:24px 0}
+.lex div{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
+.lex dt{font-weight:700;color:var(--snow)}
+.lex dd{margin:0}
+input{min-height:48px;width:min(420px,100%);padding:8px 14px;font-size:18px;background:#0e1113;color:#fff;border:1px solid #77828a}
+.quiz{display:grid;gap:10px;max-width:680px}
+.quiz .ok{background:#2d5b46;color:#fff}
+.quiz .ko{background:#7d2419;color:#fff}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--dim);font-size:15px;padding-top:8px;line-height:1.35}
+.wide{margin:28px 0}
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:56px}
+.flip figure{order:2}
+.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.tale{border-block:1px solid var(--line);padding:30px 0;margin-top:56px;font-size:20px}
+.tale p{font-style:italic}
+.day{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24px;margin:18px 0 0}
+.day dt{font:700 24px/1.2 var(--head);color:var(--snow)}
+.day dd{margin:0;padding-top:2px}
+footer{background:#101316;color:var(--dim);font-size:16px}
+#oath{position:fixed;inset:0;z-index:50;background:linear-gradient(#4d5357,#15181b 75%);display:grid;place-items:center;overflow:auto;padding:18px;text-align:center}
+#oath form{width:min(480px,100%);display:grid;justify-items:center;gap:10px}
+#oath h2{margin:0;font-size:40px}
+#oath svg{width:min(270px,62vw);max-height:44vh}
+#oath p{margin:0;min-height:56px;font-size:20px;line-height:1.35}
+#oath input{text-align:center}
+.cut{fill:none;stroke:#16191b;stroke-width:5;stroke-dasharray:250;stroke-dashoffset:250;transition:stroke-dashoffset .8s}
+.cut.on{stroke-dashoffset:0}
+#music{left:14px}
+#wind{right:14px}
+#yt{position:fixed;left:14px;bottom:68px;z-index:21;width:320px;height:200px;max-width:calc(100vw - 28px);background:#0f1214;border:1px solid #6d7880;padding:5px;box-sizing:content-box}
+#yt[hidden]{display:none}
+@media(max-width:600px){#yt{width:200px}}
+#yt iframe{display:block;width:100%;height:100%;border:0}
+#wind,#music{position:fixed;bottom:14px;z-index:21;min-height:44px;padding:4px 16px;background:#101316;color:var(--ink);border:1px solid #66717a;cursor:pointer}
+[hidden]{display:none!important}
+/* mise en page : une grille 5/7, un rythme vertical, un cadre */
+:root{--gap:clamp(44px,6vw,76px);--col:clamp(28px,4.5vw,60px)}
+.wrap{max-width:1120px}
+p,li,dd{text-wrap:pretty}
+.open{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--col);align-items:end;padding-bottom:28px;border-bottom:3px double #66717a;margin-bottom:var(--gap)}
+.open h2,.open p{margin:0}
+.story,.flip{margin-block:var(--gap);gap:var(--col);align-items:center}
+.story h3:not(:first-child){margin-top:1.3em}
+.story p:last-child,.two p:last-child{margin-bottom:0}
+.two,.three{margin-block:var(--gap) 0}
+.two{gap:40px var(--col)}
+.two>div:not(.pan){border-top:1px solid #66717a;padding-top:20px}
+.three{gap:20px}
+.pan{padding:26px 28px}
+.cards{gap:20px}
+.sub{font-size:36px;margin:var(--gap) 0 12px}
+.sub+.three{margin-top:24px}
+.seal{margin-top:var(--gap);padding:30px 34px;border:1px solid #b9604f;outline:6px solid #7d2419}
+.map{margin:0;gap:var(--col);grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+figure,.framed{position:relative;background:#0f1214;border:1px solid #6d7880;padding:10px;box-shadow:inset 0 0 0 4px #262c30,0 14px 30px #0007}
+.framed{margin-bottom:0}
+figure img{border:1px solid #000;object-fit:cover}
+.land img{aspect-ratio:4/3}
+.port img{aspect-ratio:4/5;object-position:50% 35%}
+.fit img{object-fit:contain;background:#fff}
+.wide{margin:var(--gap) 0}
+.wide img{aspect-ratio:2.15;object-position:50% 62%}
+figcaption{padding:12px 12px 6px;text-align:center;text-wrap:balance}
+.flags{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 8px;margin-top:32px;padding:22px 14px;background:#465158;border:1px solid #7b868d;box-shadow:inset 0 0 0 4px #2b3236}
+.flags div{text-align:center;padding:14px 8px;border:1px solid transparent}
+.flags svg{width:min(100%,138px);margin:0 auto 14px}
+.flags b{display:block;font:700 21px/1.1 var(--head)}
+.flags span{display:block;font-size:16px;line-height:1.3;margin-top:5px}
+.flags small{display:block;font-size:15px;line-height:1.3;color:#dde3e5;margin-top:3px;text-wrap:balance}
+.flags .me{background:#7d2419;border-color:#e08a7b}
+.houses{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 20px;margin-top:32px}
+.houses div{width:calc(25% - 15px);text-align:center}
+.houses i{display:block;width:58px;height:70px;margin:0 auto 14px;border:2px solid #b5bfc4;border-radius:3px 3px 50% 50%/3px 3px 62% 62%;box-shadow:inset 14px 0 18px #ffffff2e,inset -14px 0 18px #0006}
+.houses b{display:block;font:700 24px/1.1 var(--head)}
+.houses small{display:block;color:var(--dim);font-size:16px;line-height:1.35;margin-top:5px;text-wrap:balance}
+.tale{margin-block:var(--gap);padding:var(--col);background:#0f1214;border:1px solid #66717a;box-shadow:inset 0 0 0 6px #0f1214,inset 0 0 0 7px #3b4349}
+.tale{padding-inline:max(var(--col),calc(50% - 330px))}
+.tale>*{max-width:none}
+html{scrollbar-gutter:stable}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+.top nav{padding-inline:calc(max(5vw,50% - 560px) - 13px)}
+.hero{padding-inline:max(5vw,50% - 560px)}
+.wrap>.pan{margin-top:var(--gap)}
+.lex{margin-top:28px}
+.tale h3{font-size:36px}
+.time{margin:0}
+.time li{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:var(--col);align-items:baseline;padding:20px 18px}
+.time .now{margin-inline:0}
+.lex{column-gap:var(--col)}
+.lex div{padding:13px 0}
+.tracks{list-style:none;padding:0;margin:20px 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.tracks a{display:block;padding:13px 0;border-top:1px solid #66717a;text-decoration:none;height:100%}
+.tracks b{display:block}
+.tracks span{color:var(--dim);font-size:16px}
+.tracks a:hover b{text-decoration:underline}
+.quiz{max-width:none}
+@media(max-width:860px){.three,.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.map,.open{grid-template-columns:minmax(0,1fr)}.open{gap:16px}.flags{grid-template-columns:repeat(3,minmax(0,1fr))}.houses div{width:calc(33.3% - 14px)}}
+@media(max-width:600px){.hero{display:block;padding-top:0}.hero img{position:static;width:calc(100% + 10vw);margin:0 -5vw;height:46vh;object-position:40% 12%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.hero .txt{width:100%}.five,.two,.three,.story,.tracks{grid-template-columns:minmax(0,1fr)}.flags{grid-template-columns:repeat(2,minmax(0,1fr))}.houses div{width:calc(50% - 10px)}figure,.framed{padding:7px}.wide img{aspect-ratio:3/2}.tale,.pan,.seal{padding:24px 20px}.story figure{order:0}.lex{columns:1}.time li{grid-template-columns:minmax(0,1fr);gap:6px;padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="pines" aria-hidden="true"></canvas><canvas id="snow" aria-hidden="true"></canvas>
+
+<div id="oath" role="dialog" aria-modal="true" aria-labelledby="ot">
+<form id="of">
+<h2 id="ot">Prêtez serment, recrue</h2>
+<svg viewBox="0 0 300 330" aria-hidden="true">
+<defs><linearGradient id="st" x1="0" x2="1"><stop stop-color="#7b858b"/><stop offset=".3" stop-color="#eef2f3"/><stop offset=".5" stop-color="#a6b0b5"/><stop offset=".72" stop-color="#d5dcdf"/><stop offset="1" stop-color="#535c62"/></linearGradient></defs>
+<path d="M92 22Q150 62 208 22L238 40Q232 92 272 118Q280 200 246 262Q150 306 54 262Q20 200 28 118Q68 92 62 40Z" fill="url(#st)" stroke="#22282c" stroke-width="5"/>
+<path d="M150 48V284" stroke="#59636a" stroke-width="3"/><path d="M153 48V284" stroke="#fff" stroke-width="2" opacity=".7"/>
+<path d="M54 262Q150 306 246 262L252 290Q150 336 48 290Z" fill="#59636a" stroke="#22282c" stroke-width="5"/>
+<text x="176" y="112" style="font:700 30px 'Grenze Gotisch',serif;fill:#30373c">507</text>
+<path class="cut" d="M62 216L150 136L238 216"/><path class="cut" d="M62 234L150 154L238 234"/><path class="cut" d="M62 252L150 172L238 252"/>
+</svg>
+<p id="ol" aria-live="polite">Sur Veyrhald, une promesse se grave dans l'acier. Quel est votre nom ?</p>
+<input id="nom" aria-label="Votre nom de soldat" placeholder="Nom de votre soldat" maxlength="24" autocomplete="off">
+<button class="btn" id="ob">Graver le premier serment</button>
+<button class="link" type="button" id="skip">Entrer directement</button>
+</form>
+</div>
+
+<header class="top"><nav id="nav" aria-label="Chapitres">
+<a href="#accueil">Accueil</a><a href="#univers">L'univers</a><a href="#legions">Space Marines</a><a href="#herauts">Les Hérauts</a><a href="#veyrhald">Veyrhald</a><a href="#regiment">Le 507e</a><a href="#histoire">Chronologie</a><a href="#jouer">Bien jouer</a><a href="#lexique">Lexique</a>
+</nav></header>
+
+<main>
+<section class="view" id="accueil">
+<div class="hero band"><img src="regiment.webp" alt="Deux soldats en cuirasse et casque d'acier avancent dans une tempête de neige">
+<div class="txt"><h1>Archives du 507e</h1><p class="lead"><span id="hi">Bienvenue, soldat.</span> Voici tout ce qu'une recrue de Veyrhald doit savoir avant sa première opération. Aucune connaissance de Warhammer n'est nécessaire.</p><a class="btn" href="#univers">Commencer la lecture</a></div></div>
+<div class="band" style="background:var(--bg)"><div class="wrap"><h2>L'essentiel en deux minutes</h2>
+<ul class="five">
+<li><b>Nous sommes vers l'an 31 000</b>L'humanité vit sur des milliers de mondes, longtemps restés isolés les uns des autres.</li>
+<li><b>Un homme les réunit</b>L'Empereur mène la Grande Croisade : retrouver chaque monde humain et l'unir sous une seule bannière, l'Imperium.</li>
+<li><b>Ses armes sont les Space Marines</b>Des géants en armure, répartis en légions. Chacune est menée par un Primarque, un fils de l'Empereur.</li>
+<li><b>Vous, vous êtes humain</b>Vous servez dans l'Armée Impériale, au 507e régiment de Veyrhald : fusil laser, cuirasse et courage.</li>
+<li><b>Votre monde a rejoint l'Imperium il y a huit ans</b>Presque sans combat. Depuis, il y a de la chaleur dans les citadelles et des vaisseaux dans le ciel.</li>
+<li><b>La guerre est presque gagnée</b>C'est l'âge d'or. Vos enfants connaîtront une galaxie en paix.</li>
+</ul>
+<div class="pan"><h3>Musique de lecture</h3><p id="mt">Le site joue sa propre musique d'orgue. Pour changer d'ambiance, ouvrez un de ces morceaux sur YouTube et revenez lire.</p><ul class="tracks"><li><a href="https://www.youtube.com/watch?v=iHZE7636OfM" target="_blank" rel="noopener"><b>Discordant Feast</b><span>Pavel Lipski, Broken Servitors Orchestra</span></a></li><li><a href="https://www.youtube.com/watch?v=qEhI1XM_OeM" target="_blank" rel="noopener"><b>Short Circuit in the Dark</b><span>P. Lipski, N. Filipovich</span></a></li><li><a href="https://www.youtube.com/watch?v=6_dS01sj2V0" target="_blank" rel="noopener"><b>Voices of Empyrean</b><span>Pavel Lipski</span></a></li><li><a href="https://www.youtube.com/watch?v=aQI8lzyvIjg" target="_blank" rel="noopener"><b>In the Darkness We Live</b><span>Nikolay Filipovich</span></a></li><li><a href="https://www.youtube.com/watch?v=_25eAN2fo14" target="_blank" rel="noopener"><b>Beyond the Nightmare</b><span>Bande originale de Rogue Trader</span></a></li><li><a href="https://www.youtube.com/watch?v=SxtN7iVArmc" target="_blank" rel="noopener"><b>Maiden World</b><span>Broojacker</span></a></li></ul><p><label for="mf">Ou jouez votre propre fichier à la place (il reste sur votre appareil)</label><br><input id="mf" type="file" accept="audio/*"></p><audio id="mus" controls loop hidden style="width:min(420px,100%)"></audio><p id="me" role="status"></p></div>
+<div class="seal"><h3>Un conseil avant de jouer</h3><p>Si vous découvrez Warhammer, ne lisez ni wiki ni vidéo avant la campagne. Votre personnage ignore l'avenir, et le découvrir en jeu sera bien meilleur. Tout ce qu'il vous faut est ici.</p></div>
+</div></div>
+</section>
+
+<section class="view band" id="univers"><div class="wrap">
+<header class="open"><h2>Une galaxie à réunir</h2><p class="lead">Il y a très longtemps, l'humanité a colonisé les étoiles. Puis des tempêtes ont coupé les routes, et chaque monde a survécu seul pendant des millénaires. Certains ont gardé leurs machines. D'autres, comme Veyrhald, sont revenus aux châteaux et aux épées.</p></header>
+<figure class="wide"><img src="empereur.webp" alt="L'Empereur lève une épée de feu devant une armée immense et une ville de flèches" loading="lazy"><figcaption>L'Empereur devant ses armées. Fan art : Eddy Gonz.</figcaption></figure><div class="map"><svg class="framed" viewBox="0 0 620 520" role="group" aria-label="Carte simplifiée de la galaxie"><g id="gal"></g><g id="pts"></g></svg>
+<div><div class="pick" id="mp"></div><h3 id="mt"></h3><p id="md" aria-live="polite"></p><p class="dim">Carte schématique. Choisissez un lieu pour en savoir plus.</p></div></div>
+
+<div class="two">
+<div><h3>L'âge d'or perdu</h3><p>Il y a plus de dix mille ans, l'humanité régnait sur des milliers de mondes. Des machines pensantes faisaient presque tout le travail. Puis ces machines se sont retournées contre elle. La guerre a été gagnée, mais de justesse. Depuis, construire une machine qui pense est le pire des crimes.</p></div>
+<div><h3>La Longue Nuit</h3><p>Presque au même moment, le Warp s'est déchaîné. Plus aucun vaisseau ne passait. Chaque monde s'est retrouvé seul, sans pièces, sans médecins, parfois sans nourriture. Cela a duré cinq mille ans. Assez pour oublier que l'on venait des étoiles.</p></div>
+</div>
+
+<article class="story"><figure class="land"><img src="croisade.webp" alt="L'Empereur en armure dorée mène des rangs de Space Marines" loading="lazy"><figcaption>L'Empereur à la tête de ses légions. Artiste non identifié.</figcaption></figure><div><h3>La Grande Croisade</h3><p>Sur Terra en ruine, un homme en armure dorée a vaincu un à un tous les seigneurs de guerre. Quand les tempêtes se sont calmées, il a levé les yeux vers le ciel.</p><p>Depuis deux siècles, des milliers de flottes partent chercher les mondes perdus. À chacun, on propose la même chose : <b>rejoignez-nous</b>. Ceux qui acceptent reçoivent protection, machines et médecine. En échange, ils donnent un tribut et des soldats. Ceux qui refusent sont conquis.</p></div></article>
+
+<div class="two">
+<div><h3>Pourquoi interdire les dieux ?</h3><p>L'Empereur pense que la superstition a failli tuer l'humanité. Pour lui, chaque dieu est un mensonge qui divise les hommes. Des orateurs, les itérateurs, parcourent donc les mondes ralliés pour enseigner la raison.</p></div>
+<div><h3>Et dans la vie de tous les jours ?</h3><p>Plus de prêtres, plus d'offrandes. Un temple devient une école ou un grenier. Beaucoup d'anciens gardent une amulette sous leur chemise, et personne ne les dénonce. On respecte l'Empereur comme un chef et un père, jamais comme un dieu.</p></div>
+</div>
+
+<article class="story flip"><figure class="land"><img src="titans.webp" alt="Deux Titans géants avancent dans une cité de montagne au milieu de la foule" loading="lazy"><figcaption>Des Titans défilent devant la foule. Artiste non identifié.</figcaption></figure><div><h3>Des machines grandes comme des tours</h3><p>Le Mechanicum fabrique les fusils, les chars et les Titans. Un Titan marche, porte des canons capables de raser un quartier, et possède son propre équipage. Un soldat peut servir toute sa vie sans en voir un.</p><p>Les hommes de Mars ont gardé leur religion de la machine. L'Empereur l'accepte, car il a besoin de leurs usines. C'est la seule exception.</p></div></article>
+
+<h3 class="sub">Les mots à connaître</h3>
+<div class="three">
+<div class="pan"><h3>L'Empereur</h3><p>Le plus puissant des humains, immortel et visionnaire. Il a unifié la Terre, appelée Terra, puis lancé la Croisade il y a environ deux siècles. Il est rentré sur Terra pour un projet secret.</p></div>
+<div class="pan"><h3>La Vérité Impériale</h3><p>La doctrine officielle : raison, science et progrès. <b>Il n'y a ni dieux ni démons.</b> L'Empereur lui-même refuse qu'on le prie. Les temples sont fermés sur les mondes ralliés.</p></div>
+<div class="pan"><h3>Horus, Maître de Guerre</h3><p>Le fils préféré de l'Empereur, héros admiré de tous. Depuis le triomphe d'Ullanor, c'est lui qui commande les armées de la Croisade.</p></div>
+<div class="pan"><h3>Le Warp</h3><p>Une autre dimension que les vaisseaux traversent pour aller plus vite que la lumière. Le voyage est dangereux et imprévisible. Les soldats évitent d'en parler.</p></div>
+<div class="pan"><h3>Les xenos</h3><p>Toutes les espèces extraterrestres. Les plus connus sont les Orks, des brutes vertes qui vivent pour la guerre. La plupart sont hostiles.</p></div>
+<div class="pan"><h3>Le Mechanicum de Mars</h3><p>Les prêtres-ingénieurs qui fabriquent armes, chars et vaisseaux. Ils vénèrent la machine. Votre fusil vient de chez eux.</p></div>
+</div></div></section>
+
+<section class="view band" id="legions"><div class="wrap">
+<header class="open"><h2>Les anges de la guerre</h2><p class="lead">Un Space Marine, ou Astartes, est un humain transformé dès l'adolescence par la chirurgie et la génétique. Il pense, frappe et guérit bien plus vite que vous. En voir un de près est l'événement d'une vie.</p></header>
+<svg viewBox="0 0 900 400" class="framed" role="img" aria-label="Comparaison de taille : soldat 1,80 m, Space Marine environ 2,40 m, Primarque environ 3 m" style="background:#58636a"><g id="size"></g></svg>
+
+<article class="story"><figure class="land fit"><img src="taille.webp" alt="Un Space Marine sans armure à côté d'un homme, avec repères de taille" loading="lazy"><figcaption>Sans armure : entre 2,13 m et 2,30 m selon les sources, contre 1,75 m à 1,83 m pour un homme. Artiste non identifié.</figcaption></figure><div><h3>Comment naît un Space Marine</h3><p><b>Le choix.</b> On prend des garçons de dix à quatorze ans environ, les plus solides d'un monde. Beaucoup échouent aux épreuves.</p><p><b>La transformation.</b> Pendant des années, on leur greffe une vingtaine d'organes : un deuxième cœur, un troisième poumon, un sang qui coagule aussitôt. Ces organes viennent du Primarque. Voilà pourquoi une légion se dit « fils » de son chef.</p><p><b>Le résultat.</b> Un guerrier qui dort à peine, ne vieillit presque pas et ne ressent plus la peur comme nous. Il a tout donné pour cela : sa famille, son enfance, une vie normale.</p></div></article>
+
+<article class="story flip"><figure class="port"><img src="horus.webp" alt="Horus, colosse au crâne rasé, peau de loup blanc sur l'épaule" loading="lazy"><figcaption>Horus, seizième Primarque. Artiste non identifié.</figcaption></figure><div><h3>Les fils de l'Empereur</h3><p>L'Empereur a créé vingt fils pour mener ses armées : les Primarques. Encore nourrissons, ils ont été arrachés à leur berceau par un accident inexpliqué et dispersés dans la galaxie.</p><p>Chacun a grandi sur un monde différent. L'un chez des chevaliers, un autre parmi des esclaves, un autre dans un temple. Tous en sont devenus les maîtres ou les héros. Puis, l'un après l'autre, leur père les a retrouvés et leur a confié une légion.</p><p><b>Horus a été retrouvé le premier.</b> Il a combattu trente ans seul aux côtés de son père. Généreux, brillant, aimé de ses soldats : quand les hommes parlent de l'avenir, c'est son nom qui revient.</p></div></article>
+<figure class="wide"><img src="horus-maitre.webp" alt="Horus s'agenouille devant l'Empereur, entouré de ses frères Primarques" loading="lazy"><figcaption>Horus nommé Maître de Guerre, devant ses frères. L'ange aux ailes blanches est Sanguinius. Artiste non identifié.</figcaption></figure><h3 class="sub">Les dix-huit légions</h3>
+<p>Elles étaient vingt à l'origine. Deux ont été effacées des archives, et il est interdit d'en parler. Inutile de tout retenir : seule la XVIIe, les Word Bearers, compte pour vous.</p>
+<div class="flags" id="leg"></div></div></section>
+
+<section class="view band" id="herauts"><div class="wrap">
+<header class="open"><h2>Les Hérauts de l'Empereur</h2><p class="lead">Ce sont les Word Bearers, la XVIIe légion. Ils ont rallié Veyrhald, ils la protègent et y font souvent escale. Ici, tout le monde les appelle « les Hérauts ».</p></header>
+<article class="story"><figure class="port"><img src="heraut.webp" alt="Word Bearer en armure grise, livre ailé sur le plastron, lame rouge à la main" loading="lazy"><figcaption>Un officier Word Bearer en armure gris granit. Artiste non identifié.</figcaption></figure><div><h3>Des guerriers qui parlent</h3><p>Les autres légions gagnent les batailles et repartent. Les Word Bearers restent. Ils bâtissent des routes et des écoles, apprennent la langue, débattent avec les anciens.</p><p>Ils veulent qu'un monde <b>croie</b> en l'Imperium, pas seulement qu'il obéisse. Sur Veyrhald, où la parole vaut plus que l'or, ils ont tout de suite été compris.</p></div></article>
+
+
+<article class="story flip"><figure class="land"><img src="lorgar.webp" alt="Lorgar, crâne rasé et tatoué de lettres dorées, en armure couverte de textes" loading="lazy"><figcaption>Lorgar Aurelian. Illustration : Games Workshop, Warhammer Community.</figcaption></figure><div><h3>Lorgar, le fils qui croyait</h3><p>Le Primarque Lorgar a grandi sur Colchis, un monde de déserts et de temples, élevé par un prêtre. Ce n'est pas un guerrier dans l'âme : c'est un orateur, sans doute le meilleur de la galaxie. Enfant, il rêvait d'un être doré venu du ciel. Quand l'Empereur est arrivé, il a cru voir un dieu.</p><p>Longtemps, sa légion a enseigné cette foi. L'Empereur a fini par le lui interdire, il y a une quarantaine d'années. Lorgar a obéi. Depuis, les Word Bearers sont devenus l'une des légions les plus efficaces de la Croisade. <b>On évite d'aborder le sujet devant eux.</b></p></div></article>
+
+<div class="two">
+<div><h3>Pourquoi ce nom ?</h3><p>La légion s'appelait autrefois Imperial Heralds, les Hérauts Impériaux. Elle a changé de nom en retrouvant son Primarque, Lorgar. Le capitaine Thaddon, lui, s'est présenté à nos seigneurs avec l'ancien titre. Il est resté.</p></div>
+<div><h3>Les reconnaître</h3><p>Armure gris granit, couverte de textes gravés. Des parchemins pendent à leurs épaulières. Ils sont calmes, éloquents et prennent le temps de parler aux gens, ce qui est rare chez les Astartes.</p></div>
+</div>
+<article class="story"><figure class="land"><img src="chapelain.webp" alt="Casque en forme de crâne gravé de textes" loading="lazy"><figcaption>Le masque de crâne des chapelains. Vos l'enlève toujours pour parler aux enfants. Détail d'une œuvre de Shandira, en noir et blanc.</figcaption></figure><div><h3>Capitaine Aurel Thaddon</h3><p>Né sur Terra, il compte parmi les plus anciens de sa légion. Droit, sévère, peu bavard. Il connaît le nom des soldats tombés pendant le ralliement.</p>
+<h3>Chapelain Nahren Vos</h3><p>Né sur Colchis, le monde de Lorgar. Il veille sur le moral et les serments. Il visite les blessés, bénit les mariages d'un mot et ferme les yeux sur les vieilles prières des anciens. Le peuple l'adore.</p></div></article>
+<div class="seal"><h3>Face à un Astartes</h3><p>Dites « seigneur ». Saluez, attendez qu'il parle, répondez court. On ne le touche pas et on ne discute pas ses ordres. Avoir peur est normal : tout le monde a peur.</p></div>
+</div></section>
+
+<section class="view band" id="veyrhald"><div class="wrap">
+<header class="open"><h2>Veyrhald, le monde des serments</h2><p class="lead">Un hiver presque sans fin, des forêts de pins noirs, des lacs gelés, et sept citadelles séparées par des jours de marche. « La neige étouffe tout, sauf la parole donnée. »</p></header>
+<div class="two">
+<div><h3>La parole avant l'or</h3><p>Ici, presque personne ne signe de contrat. On jure devant témoins, et le serment est gravé dans l'acier. Un homme qui trahit sa parole perd son nom, sa maison et le droit d'être enterré.</p></div>
+<div><h3>Six semaines d'été</h3><p>La neige recule, les routes s'ouvrent. On voyage, on se marie, on renouvelle ses serments. Le reste de l'année, on tient autour du feu.</p></div>
+<div><h3>Sept maisons</h3><p>Chaque citadelle appartient à une maison noble. Elles se sont fait la guerre pendant des siècles. Depuis le ralliement, leurs fils et leurs filles servent dans le même régiment.</p></div>
+<div><h3>Ce que l'Imperium a apporté</h3><p>Un astroport, des médecins, des fusils, et des mines de prométhium, le carburant qui chauffe les citadelles. L'hiver tue beaucoup moins qu'avant.</p></div>
+</div>
+
+<article class="story"><figure class="port"><img src="citadelle.webp" alt="Chevalier en armure dans une ville médiévale au pied de hauts remparts" loading="lazy"><figcaption>Une citadelle pendant les six semaines d'été. Artiste non identifié.</figcaption></figure><div><h3>Une vie de citadelle</h3><p>Derrière les remparts, les maisons se serrent pour garder la chaleur. On vit du bois, de la chasse, des forges et des troupeaux rentrés dès la première neige. Chaque soir, une cloche sonne pour guider ceux qui sont encore dehors.</p><p>Les chevaliers portent toujours l'épée, mais leurs écuyers ont maintenant une radio. Les vieux trouvent cela triste. Les jeunes rêvent de l'astroport.</p></div></article>
+<div class="tale"><h3>« Le jour où le ciel s'est ouvert »</h3><p>J'avais douze ans. Une étoile est descendue derrière les pins, et la neige a fondu sous elle. Mon père a pris sa lance. Il tremblait.</p><p>Un géant gris est sorti. Il a regardé nos lances, puis il a posé son arme par terre. Il a dit, dans notre langue : « Nous sommes les Hérauts de l'Empereur. Vous n'êtes plus seuls. »</p><p>Deux maisons se sont battues quand même. Cela a duré une matinée. Au quarantième jour, les sept seigneurs ont juré. Cet hiver-là, pour la première fois, aucun enfant du village n'est mort de froid.</p><p style="font-style:normal;margin:0">Soldat Ilse Brannt, 507e, huit ans plus tard</p></div>
+<h3 class="sub">Choisissez votre maison</h3><p>Votre soldat vient de l'une des sept citadelles, noble ou non. Les rivalités restent vives, surtout aux dés.</p><div class="houses" id="houses"></div>
+<div class="two cards"><div class="pan"><h3>Les Muets</h3><p>Des clans qui vivent au fond des pinèdes. Ils se coupent la langue et refusent tout serment, donc toute loi. Vêtus de fourrures blanches, ils frappent sans un cri et disparaissent. Les mères s'en servent pour faire peur aux enfants. Rapport de garnison : <b>hostiles, plus actifs depuis quelques mois</b>.</p></div>
+<div class="pan"><h3>La Sylve Sourde</h3><p>Une forêt où le vent ne fait pas de bruit. Les chasseurs n'y vont pas. Simple superstition, disent les instructeurs.</p></div></div>
+</div></section>
+
+<section class="view band" id="regiment"><div class="wrap">
+<header class="open"><h2>Le 507e, les Parjurés de Rien</h2><p class="lead">Premier régiment levé sur Veyrhald. Aucun de ses soldats n'a jamais rompu un serment, d'où son surnom.</p></header>
+<div class="three">
+<div class="pan"><h3>Premier serment</h3><p>À mon seigneur, qui m'a nourri.</p></div>
+<div class="pan"><h3>Deuxième serment</h3><p>À Veyrhald, qui m'a vu naître.</p></div>
+<div class="pan"><h3>Troisième serment</h3><p>À l'Empereur, par la voix de Ses Hérauts.</p></div>
+</div>
+<div class="two">
+<div><h3>La cuirasse</h3><p>Forgée par votre famille ou votre village. Les trois lignes gravées sur le plastron sont vos trois serments. On ne laisse jamais celle d'un camarade dans la neige.</p></div>
+<div><h3>Le fusil laser</h3><p>Fabriqué sur Mars, solide et facile à entretenir. Les soldats y fixent une lame de hallebarde, par tradition. Elle sert plus souvent qu'on ne croit.</p></div>
+<div><h3>Le crâne ailé</h3><p>L'insigne d'épaule. « Même mort, le serment vole jusqu'à son maître. »</p></div>
+<div><h3>Pourquoi 507 ?</h3><p>C'est le numéro de levée dans le secteur. Cinq cent six régiments d'autres mondes sont partis avant vous.</p></div>
+</div>
+<div class="two">
+<div><h3>Une journée de garnison</h3><dl class="day"><dt>5 h</dt><dd>Réveil. On casse la glace des seaux.</dd><dt>6 h</dt><dd>Graissage des cuirasses contre le gel, puis appel.</dd><dt>8 h</dt><dd>Marche en forêt ou tir.</dd><dt>13 h</dt><dd>Soupe. Meilleur moment du jour.</dd><dt>14 h</dt><dd>Patrouille, déneigement, escorte des convois de prométhium.</dd><dt>19 h</dt><dd>Leçon de l'itérateur. Certains dorment.</dd><dt>21 h</dt><dd>Dés, chansons, lettres. La cloche sonne.</dd></dl></div>
+<div><h3>Qui commande ?</h3><p><b>Le colonel</b> dirige le régiment et répond au gouverneur impérial.</p><p><b>Les capitaines</b>, souvent des nobles, mènent chacun une compagnie.</p><p><b>Les sergents</b> tiennent les escouades. Ils ont gagné leur place, et les nobles les écoutent.</p><p><b>Vous</b>, le soldat, faites tout le reste.</p><p>Les Hérauts ne font pas partie du régiment. Mais quand un Astartes donne un ordre, même le colonel obéit.</p></div>
+</div></div></section>
+
+<section class="view band" id="histoire"><div class="wrap">
+<header class="open"><h2>Comment on en est arrivé là</h2><p class="lead">Les dates impériales se lisent à l'envers : <b>004.M31</b> veut dire l'an 4 du 31e millénaire. Les plus anciennes sont approximatives.</p></header>
+<figure class="wide"><img src="ullanor.webp" alt="L'Empereur étreint Horus sur une estrade, devant d'innombrables régiments alignés" loading="lazy"><figcaption>Le Triomphe d'Ullanor : l'Empereur confie ses armées à Horus. Fan art : Xalilar.</figcaption></figure><ol class="time">
+<li><time>Avant M30</time><p><b>La Longue Nuit.</b> Les tempêtes isolent les mondes humains. Veyrhald oublie les étoiles.</p></li>
+<li><time>≈ 800.M30</time><p><b>La Grande Croisade commence.</b> L'Empereur quitte Terra avec ses légions.</p></li>
+<li><time>Les décennies suivantes</time><p><b>Les Primarques sont retrouvés</b> un par un. Horus est le premier.</p></li>
+<li><time>≈ 857.M30</time><p><b>Lorgar est retrouvé</b> sur Colchis. Les Imperial Heralds deviennent les Word Bearers.</p></li>
+<li><time>996.M30</time><p><b>Ralliement de Veyrhald</b> en quarante jours, presque sans combat. Les sept maisons jurent fidélité.</p></li>
+<li><time>998.M30</time><p><b>Fondation du 507e.</b></p></li>
+<li><time>000.M31</time><p><b>Triomphe d'Ullanor.</b> Le plus grand empire ork est brisé. Horus devient Maître de Guerre.</p></li>
+<li><time>001.M31</time><p><b>Édit de Nikaea.</b> L'Empereur interdit aux légions d'employer des psykers, ces humains aux pouvoirs mentaux.</p></li>
+<li class="now"><time>004.M31</time><p><b>Aujourd'hui.</b> La citadelle prépare une grande cérémonie. Le régiment est appelé en tenue complète.</p></li>
+</ol></div></section>
+
+<section class="view band" id="jouer"><div class="wrap">
+<header class="open"><h2>Bien jouer son soldat</h2><p class="lead">Pas besoin d'être acteur. Quelques réflexes suffisent pour que l'histoire prenne vie autour de vous.</p></header>
+<div class="two">
+<div><h3>À faire</h3><p>Soyez fier : vous vivez la plus belle époque de l'histoire humaine.</p><p>Choisissez un nom, une maison ou un village, et une personne à qui vous avez promis quelque chose.</p><p>Réagissez. Un Space Marine qui passe, un vaisseau dans le ciel, c'est immense.</p><p>Tenez parole, même quand ça vous coûte.</p></div>
+<div><h3>À éviter</h3><p>Utiliser ce que vous savez de Warhammer et que votre soldat ignore. Si vous connaissez la suite, gardez-la pour vous.</p><p>Prier l'Empereur comme un dieu : c'est interdit à cette époque.</p><p>Parler de « Garde Impériale », de commissaires ou d'Inquisition. Rien de tout cela n'existe encore.</p><p>Se croire invincible. Vous êtes humain : couverts, binômes, médecin.</p></div>
+</div>
+<h3 class="sub">L'examen du sergent</h3><div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section class="view band" id="lexique"><div class="wrap">
+<header class="open"><h2>Lexique du soldat</h2><p class="lead">Un mot vous échappe pendant la lecture ou en pleine partie ? Il est sans doute ici.</p></header><input id="q" type="search" placeholder="Chercher un mot" aria-label="Chercher un mot"><dl class="lex" id="lex"></dl><p id="none" hidden>Aucun mot trouvé. Demandez à votre maître de jeu.</p>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px 76px"><div class="wrap">Campagne Arma 3 entre amis. Veyrhald, le 507e, Thaddon et Vos sont inventés pour l'occasion. Les illustrations appartiennent à leurs auteurs. Site de fans non officiel, Warhammer appartient à Games Workshop. <button class="link" id="again">Revoir le serment</button></div></footer>
+<div id="yt" hidden></div>
+<button id="music" aria-pressed="false">Écouter la musique</button>
+<button id="wind" aria-pressed="false">Écouter le vent</button>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(){try{return localStorage.getItem('v507')}catch{return null}},set(v){try{localStorage.setItem('v507',v)}catch{}}};
+/* onglets */
+const route=()=>{const id=$$('.view').some(v=>'#'+v.id===location.hash)?location.hash.slice(1):'accueil';$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));$$('#nav a').forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');const n=$('#nav');n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')});scrollTo(0,0)};
+addEventListener('hashchange',()=>{route();requestAnimationFrame(()=>scrollTo(0,0))});route();
+/* sons */
+let ac,wind;
+const audio=()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
+const clang=()=>{try{const a=audio(),t=a.currentTime;[620,1370,2210,3170].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(.09/(i+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+1.1-i*.2);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.2)})}catch{}};
+const blow=on=>{try{const a=audio();if(!wind){const b=a.createBuffer(1,a.sampleRate*7,a.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=v*.96+(Math.random()*2-1)*.22;d[i]=v}
+wind=a.createGain();wind.gain.value=0;wind.connect(a.destination);
+[['lowpass',260,.5,.9,90,.07,.3],['bandpass',620,5,.8,260,.09,.5],['bandpass',1150,11,.5,420,.053,.4]].forEach(([type,freq,q,vol,sweep,rate,gust],i)=>{const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),l=a.createOscillator(),lf=a.createGain(),lg=a.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=1-i*.13;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;l.frequency.value=rate;lf.gain.value=sweep;lg.gain.value=gust;l.connect(lf).connect(f.frequency);l.connect(lg).connect(g.gain);s.connect(f).connect(g).connect(wind);s.start(0,i*2);l.start()})}
+wind.gain.setTargetAtTime(on?.14:0,a.currentTime,on?1.5:.3);$('#wind').setAttribute('aria-pressed',on);$('#wind').textContent=on?'Couper le vent':'Écouter le vent'}catch{}};
+$('#wind').onclick=e=>blow(e.currentTarget.getAttribute('aria-pressed')!=='true');
+/* musique : orgue et cloches originaux, ou le fichier du visiteur s'il en a choisi un */
+let synth,timer,bar=0,mu;const mus=$('#mus');
+const label=on=>{$('#music').setAttribute('aria-pressed',on);$('#music').textContent=on?'Couper la musique':'Écouter la musique'};
+const hz=n=>440*2**((n-69)/12),CH=[[38,50,57,62,65],[34,50,58,62,65],[31,50,55,58,67],[33,49,57,61,64]],ME=[74,77,76,69,74,70,67,73];
+const voice=(type,n,t,len,vol,att)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(n);o.detune.value=Math.random()*14-7;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setTargetAtTime(0,t+Math.max(att,len-3),att<.1?1.1:1.2);o.connect(g).connect(synth.bus);o.start(t);o.stop(t+len+5)};
+const chord=()=>{const t=ac.currentTime+.1;CH[bar%4].forEach((n,i)=>{voice('sawtooth',n,t,9,i?.035:.07,3);voice('sawtooth',n,t,9,i?.035:.07,3)});if(bar>1){voice('triangle',ME[bar%8],t+2,3,.09,.02);if(bar%2)voice('triangle',ME[(bar+3)%8],t+5,3,.06,.02)}bar++};
+const organ=on=>{try{const a=audio();if(!synth){const out=a.createGain(),lp=a.createBiquadFilter(),rv=a.createConvolver(),wet=a.createGain(),ir=a.createBuffer(2,a.sampleRate*4,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3}rv.buffer=ir;wet.gain.value=.8;lp.type='lowpass';lp.frequency.value=850;out.gain.value=0;lp.connect(out);lp.connect(rv).connect(wet).connect(out);out.connect(a.destination);synth={bus:lp,out}}
+synth.out.gain.setTargetAtTime(on?1.1:0,a.currentTime,on?1:.3);clearInterval(timer);if(on){chord();timer=setInterval(chord,8000)}}catch{}};
+// lecteur YouTube : seulement hors de Claude, qui affiche la page dans un cadre et bloque YouTube
+const YT=top===window,ids=[...$$('.tracks a')].map(a=>a.href.split('v=')[1]);
+const yt=(on,id)=>{const b=$('#yt'),v=b.firstChild;b.hidden=!on;if(on&&(id||!v)){const k=id?ids.indexOf(id):0,l=[...ids.slice(k),...ids.slice(0,k)];b.innerHTML=`<iframe title="Lecteur YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${l[0]}?autoplay=1&loop=1&rel=0&enablejsapi=1&playlist=${l.slice(1).concat(l[0])}"></iframe>`}else if(v)v.contentWindow.postMessage(JSON.stringify({event:'command',func:on?'playVideo':'pauseVideo',args:[]}),'*')};
+if(YT){$('#mt').textContent='Choisissez un morceau : il se lance dans le lecteur en bas à gauche, et les autres suivent.';$$('.tracks a').forEach((a,i)=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();mus.pause();yt(true,ids[i]);label(true)})}
+const play=on=>{if(YT)yt(on&&!mu);if(mu){organ(false);on?mus.play().catch(()=>{if(!mus.error)$('#me').textContent='Appuyez sur lecture pour lancer la musique.'}):mus.pause()}else if(!YT)organ(on);label(on)};
+const begin=()=>{blow(true);play(true)};
+$('#music').onclick=e=>play(e.currentTarget.getAttribute('aria-pressed')!=='true');
+mus.onplay=()=>label(true);mus.onpause=()=>label(false);
+const idb=(mode,fn)=>new Promise((ok,ko)=>{const q=indexedDB.open('v507',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=ko;q.onsuccess=()=>{const x=fn(q.result.transaction('f',mode).objectStore('f'));x.onsuccess=()=>ok(x.result);x.onerror=ko}});
+const use=x=>{if(mu)URL.revokeObjectURL(mu);mu=URL.createObjectURL(x);$('#me').textContent='';mus.src=mu;mus.volume=.6;mus.hidden=false};
+$('#mf').onchange=e=>{const x=e.target.files[0];if(!x)return;use(x);play(true);try{idb('readwrite',o=>o.put(x,'m')).catch(()=>{})}catch{}};
+mus.onerror=()=>{if(!mu)return;URL.revokeObjectURL(mu);mu=null;mus.hidden=true;$('#me').textContent='Ce fichier ne peut pas être lu. Essayez un MP3.';try{idb('readwrite',o=>o.delete('m')).catch(()=>{})}catch{}play(true)};
+(async()=>{try{const x=await idb('readonly',o=>o.get('m'));if(x&&!mu){const on=$('#music').getAttribute('aria-pressed')==='true';use(x);if(on)play(true)}}catch{}})();
+/* serment */
+const says=['« À mon seigneur, qui m\'a nourri. »','« À Veyrhald, qui m\'a vu naître. »','« À l\'Empereur, par la voix de Ses Hérauts. »'],next=['Graver le deuxième serment','Graver le troisième serment','Rejoindre le 507e'];
+let step=0;const rest=$$('header,main,footer,#wind,#music,#yt');
+const hello=()=>{const n=store.get();$('#hi').textContent=n&&n!=='-'?'Bienvenue, soldat '+n+'.':'Bienvenue, soldat.'};
+const open=()=>{step=0;$$('.cut').forEach(c=>c.classList.remove('on'));$('#nom').hidden=false;$('#ol').textContent='Sur Veyrhald, une promesse se grave dans l\'acier. Quel est votre nom ?';$('#ob').textContent='Graver le premier serment';$('#oath').hidden=false;rest.forEach(x=>x.inert=true)};
+const close=()=>{$('#oath').hidden=true;rest.forEach(x=>x.inert=false);hello()};
+$('#of').onsubmit=e=>{e.preventDefault();if(step===3)return close();if(!step)begin();if(!step){store.set($('#nom').value.trim()||'-');$('#nom').hidden=true}$$('.cut')[step].classList.add('on');$('#ol').textContent=says[step];$('#ob').textContent=next[step];step++;clang()};
+$('#skip').onclick=()=>{if(!store.get())store.set('-');close();begin()};$('#again').onclick=open;
+if(store.get()){close();addEventListener('click',e=>{if(!e.target.closest('#wind,#music,#mf,#mus,#again'))begin()},{once:true})}else open();
+/* carte */
+let seed=507;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+let g='<rect width="620" height="520" fill="#0c0f12"/>';
+for(let i=0;i<1500;i++){const r=R()**.65*245,a=r/62+Math.floor(R()*4)*Math.PI/2+(R()-.5)*.95;g+=`<circle cx="${(310+Math.cos(a)*r*1.14).toFixed(1)}" cy="${(260+Math.sin(a)*r).toFixed(1)}" r="${(R()*1.5+.4).toFixed(1)}" fill="#dfe8ec" opacity="${(R()*.6+.15).toFixed(2)}"/>`}
+$('#gal').innerHTML=g+'<circle cx="310" cy="260" r="34" fill="#fff" opacity=".13"/>';
+const P=[['Veyrhald',226,94,'start','Votre monde, au nord, dans le Segmentum Obscurus. Loin de tout, sur une route peu fréquentée. Désignation officielle : 2117-9, neuvième monde rallié par la 2117e flotte.'],['Terra',188,290,'start','Le berceau de l\'humanité et le palais de l\'Empereur. Mars, sa voisine, fabrique les armes de la Croisade. Des mois de voyage vous en séparent.'],['Ultramar',500,372,'middle','À l\'autre bout de la galaxie, les mondes modèles des Ultramarines. Les instructeurs les citent souvent en exemple.'],['Les tempêtes',112,130,'middle','Une immense région de tempêtes Warp, toute proche de Veyrhald à l\'échelle de la galaxie. La navigation y est interdite. Par nuit claire, on en devine la lueur.']];
+$('#pts').innerHTML=P.map((p,i)=>`<g class="pt" data-i="${i}"><circle cx="${p[1]}" cy="${p[2]}" r="32"/>${i===3?`<circle cx="${p[1]}" cy="${p[2]}" r="30" style="fill:#8d6b9b55"/>`:''}<circle class="dot" cx="${p[1]}" cy="${p[2]}" r="9" fill="#fff"/><text x="${p[1]+(p[3]==='start'?18:0)}" y="${p[2]+(p[3]==='start'?6:i===3?-38:34)}" text-anchor="${p[3]}" style="font-size:21px;font-weight:700;paint-order:stroke;stroke:#0c0f12;stroke-width:6px">${p[0]}</text></g>`).join('');
+$('#mp').innerHTML=P.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+const show=i=>{$('#mt').textContent=P[i][0];$('#md').textContent=P[i][4];$$('.pt,#mp button').forEach(x=>x.classList.toggle('on',x.dataset.i==i))};
+$$('.pt,#mp button').forEach(x=>x.onclick=()=>show(x.dataset.i));show(0);
+/* tailles : 110 px par mètre, sol à y=350 */
+const man=(x,h,c,w,e)=>{const k=h*1.1;return `<g transform="translate(${x} 350) scale(${k*w} ${k})" fill="${c}"><path d="M-17 0L-15-50L-18-78L18-78L15-50L17 0L4 0L1-44L-1-44L-4 0Z"/><path d="M-19-82Q0-90 19-82L16-46H-16Z"/><ellipse cx="-20" cy="-76" rx="${e}" ry="${e+1}"/><ellipse cx="20" cy="-76" rx="${e}" ry="${e+1}"/><path d="M-27-74L-19-72L-17-42L-24-42ZM27-74L19-72L17-42L24-42Z"/><ellipse cy="-92" rx="${7.5/w}" ry="8"/></g>`};
+$('#size').innerHTML=[1,2,3].map(m=>`<path d="M60 ${350-m*110}H880" stroke="#7c888f"/><text x="14" y="${356-m*110}">${m} m</text>`).join('')+'<path d="M0 350H900V400H0Z" fill="#dfe5e7"/>'+man(210,1.8,'#e6ebed',.68,5)+man(470,2.4,'#a3adb2',1.05,9)+man(735,3,'#101315',.95,8)+[[210,'Vous, 1,80 m'],[470,'Space Marine, ≈ 2,40 m'],[735,'Primarque, ≈ 3 m']].map(t=>`<text x="${t[0]}" y="384" text-anchor="middle" style="fill:#15181b;font-size:23px;font-weight:700">${t[1]}</text>`).join('');
+/* légions */
+const L=[['I','Dark Angels','Lion El\'Jonson','Chevaliers secrets','#15171a'],['III','Emperor\'s Children','Fulgrim','La perfection en tout','#6d3b86'],['IV','Iron Warriors','Perturabo','Maîtres des sièges','#8c8f91'],['V','White Scars','Jaghatai Khan','Cavaliers rapides','#f3f3ee'],['VI','Space Wolves','Leman Russ','Guerriers de Fenris','#78858f'],['VII','Imperial Fists','Rogal Dorn','Bâtisseurs et gardiens','#e2ac20'],['VIII','Night Lords','Konrad Curze','La peur comme arme','#1c2a55'],['IX','Blood Angels','Sanguinius','Nobles, menés par un ange','#b01e1e'],['X','Iron Hands','Ferrus Manus','Le métal avant la chair','#222'],['XII','World Eaters','Angron','L\'assaut sans retenue','#e8ebf0'],['XIII','Ultramarines','Roboute Guilliman','Ordre et discipline','#2450a8'],['XIV','Death Guard','Mortarion','Endurance absolue','#d5d0b8'],['XV','Thousand Sons','Magnus','Érudits aux pouvoirs étranges','#8e2230'],['XVI','Sons of Horus','Horus','La légion du Maître de Guerre','#4f8f80'],['XVII','Word Bearers','Lorgar','Vos Hérauts','#6f7579'],['XVIII','Salamanders','Vulkan','Forgerons, proches du peuple','#2d7a3c'],['XIX','Raven Guard','Corax','Discrétion et embuscade','#0f1114'],['XX','Alpha Legion','Alpharius','Espions insaisissables','#2b5f86']];
+const BX=[8,230,452,675,897,1119,1341,1563,1786];$('#leg').innerHTML=L.map((l,i)=>`<div${l[0]==='XVII'?' class="me"':''}><svg viewBox="${BX[i%9]-3} ${i<9?5:406} 211 386" role="img" aria-label="Bannière des ${l[1]}"><image href="blasons.webp" width="2000" height="800"/></svg><b>${l[1]}</b><span>${l[2]}</span><small>${l[3]}</small></div>`).join('');
+const M=[['Varnholt','La plus ancienne. Fiers, lents à pardonner.','#8b959c'],['Eskeldr','Chasseurs et pisteurs. Parlent peu, tirent bien.','#2f5d46'],['Hallbrand','Forgerons. Leurs cuirasses valent un cheval.','#a4522a'],['Morhen','Veilleurs des morts. Respectés, rarement invités.','#24272b'],['Tervik','Pêcheurs des lacs gelés. Joyeux et bruyants.','#2f6f93'],['Osterlinde','Riches, élégants, proches de l\'astroport.','#c9a646'],['Grauwald','Gardiens de la lisière. Perdent des hommes chaque hiver.','#6b4b6e']];
+$('#houses').innerHTML=M.map(m=>`<div><i style="background:${m[2]}"></i><span><b>${m[0]}</b><small>${m[1]}</small></span></div>`).join('');
+/* lexique */
+const X=[['Armée Impériale','Les soldats humains de l\'Imperium. C\'est vous.'],['Astartes','L\'autre nom des Space Marines.'],['Astropathe','Humain capable d\'envoyer des messages par la pensée d\'un monde à l\'autre.'],['Bolter','L\'arme des Space Marines. Il tire de petits obus explosifs.'],['Chapelain','Chez les Word Bearers, gardien du moral et des serments.'],['Citadelle','Château fortifié d\'une des sept maisons de Veyrhald.'],['Colchis','Monde d\'origine de Lorgar et de ses Word Bearers.'],['Dreadnought','Marcheur blindé piloté par un Space Marine trop blessé pour se battre autrement.'],['Grande Croisade','La guerre de deux siècles qui réunit les mondes humains.'],['Imperium','L\'empire de l\'humanité.'],['Itérateur','Orateur chargé d\'enseigner la Vérité Impériale.'],['Longue Nuit','Les cinq mille ans pendant lesquels les mondes humains ont été coupés les uns des autres.'],['Maître de Guerre','Commandant suprême des armées. Titre porté par Horus.'],['Mechanicum','Les prêtres-ingénieurs de Mars.'],['Primarque','Un des fils de l\'Empereur, chef d\'une légion.'],['Prométhium','Carburant. Chauffage, moteurs, lance-flammes.'],['Psyker','Humain doté de pouvoirs mentaux.'],['Ralliement','Moment où un monde rejoint l\'Imperium, de gré ou de force.'],['Segmentum','Un cinquième de la galaxie. Le vôtre est Obscurus.'],['Terminator','Space Marine en armure très lourde.'],['Terra','La Terre.'],['Titan','Machine de guerre géante, haute comme un immeuble.'],['Warp','Dimension traversée par les vaisseaux.'],['Xenos','Extraterrestre.']];
+$('#lex').innerHTML=X.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+const flat=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
+$('#q').oninput=e=>{let n=0;$$('#lex div').forEach(d=>{d.hidden=!flat(d.textContent).includes(flat(e.target.value));n+=!d.hidden});$('#none').hidden=n>0};
+/* examen */
+const Q=[['Un Héraut entre dans la pièce. Que faites-vous ?',['Je salue et j\'attends qu\'il parle','Je lui tape sur l\'épaule','Je lui demande un autographe'],0,'On attend, et on dit « seigneur ».'],['L\'Empereur est…',['Un dieu','Le guide de l\'humanité, pas un dieu','Un Space Marine'],1,'La Vérité Impériale rejette tous les dieux.'],['Que disent les trois lignes de votre cuirasse ?',['Votre grade','Vos victoires','Vos trois serments'],2,'Seigneur, Veyrhald, Empereur.'],['Qui commande les armées de la Croisade ?',['Horus','Le capitaine Thaddon','Personne'],0,'Horus est Maître de Guerre depuis Ullanor.'],['Un camarade tombe dans la neige. Sa cuirasse…',['On la laisse','On la vend','On la ramène toujours'],2,'On n\'abandonne jamais un serment.']];
+let qi=0,score=0;
+const ask=()=>{const z=$('#quiz');if(qi===Q.length){z.innerHTML=`<p class="lead">${score} sur ${Q.length}. ${score===Q.length?'Le sergent hoche la tête. C\'est un immense compliment.':score>2?'Bon pour le service. Relisez quand même.':'Corvée de neige, puis relecture.'}</p><button>Recommencer</button>`;z.querySelector('button').onclick=()=>{qi=score=0;ask()};return}
+const [t,a,ok,why]=Q[qi];z.innerHTML=`<p class="lead" style="margin:0">${t}</p>`+a.map(x=>`<button>${x}</button>`).join('');const b=[...z.querySelectorAll('button')];b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.disabled=true);b[ok].classList.add('ok');if(i===ok)score++;else x.classList.add('ko');qi++;z.insertAdjacentHTML('beforeend',`<p style="margin:0">${i===ok?'Exact.':'Non.'} ${why}</p><button class="btn">Continuer</button>`);const n=z.lastElementChild;n.onclick=ask;n.focus()})};ask();
+/* pins et neige */
+const pc=$('#pines'),sc=$('#snow'),px=pc.getContext('2d'),sx=sc.getContext('2d');let W,H,F=[];
+const size=()=>{W=pc.width=sc.width=innerWidth;H=pc.height=sc.height=innerHeight;seed=99;const k=px.createLinearGradient(0,0,0,H);k.addColorStop(0,'#3b4246');k.addColorStop(1,'#7c8589');px.fillStyle=k;px.fillRect(0,0,W,H);
+[['#667075',.5,.3],['#454e53',.72,.42],['#1d2225',1.02,.62]].forEach(([c,y,h])=>{px.fillStyle=c;for(let x=-40;x<W+40;x+=H*h*.17){const t=H*h*(.7+R()*.5),b=H*y+H*.12,cx=x+R()*30;px.fillRect(cx-3,b-t*.3,6,H);for(let j=0;j<7;j++){const yy=b-t+j*t*.13,w=t*(.04+j*.03);px.beginPath();px.moveTo(cx,yy);px.lineTo(cx+w,yy+t*.2);px.lineTo(cx-w,yy+t*.2);px.fill()}}px.fillRect(0,H*y+H*.1,W,H)});
+F=Array.from({length:Math.min(110,W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.8+.4}));flakes(0)};
+const flakes=m=>{sx.clearRect(0,0,W,H);sx.fillStyle='#ffffff80';for(const f of F){f.x+=f.v*1.5*m;f.y+=f.v*m;if(f.x>W)f.x=-4;if(f.y>H)f.y=-4;sx.beginPath();sx.ellipse(f.x,f.y,f.r*1.7,f.r,.5,0,7);sx.fill()}};
+addEventListener('resize',size);size();
+let last=0;const loop=t=>{flakes(Math.min((t-last)/16,3));last=t;requestAnimationFrame(loop)};if(!calm)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
