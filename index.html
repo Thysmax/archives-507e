@@ -65,6 +65,9 @@ figcaption{padding:9px 8px 3px;color:#e4e8e9;font-size:16px;line-height:1.35;tex
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:30px 0}
 .pair figure{margin:0}
 .pair img{aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.left svg{display:block;width:100%}
+.left .face{margin-top:14px;border:3px solid #39434a}
+.pair.sq img{aspect-ratio:1;object-position:50%}
 .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin:40px 0}
 .duo.r{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 .duo.r figure{order:2}
@@ -203,7 +206,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <button id="toggle" aria-expanded="false" aria-controls="nav">Archives du 507e <span>Sommaire</span></button>
 <nav id="nav" aria-label="Sommaire">
 <a class="home" href="#accueil">Archives du 507e</a>
-<div><b>L'Imperium</b><a href="#croisade">La Grande Croisade</a><a href="#galaxie">La galaxie</a><a href="#marines">Les Space Marines</a><a href="#legions">Les dix-huit légions</a><a href="#forces">Ceux qui servent</a><a href="#xenos">Les ennemis</a><a href="#histoire">Chronologie</a></div>
+<div><b>L'Imperium</b><a href="#croisade">La Grande Croisade</a><a href="#galaxie">La galaxie</a><a href="#marines">Les Space Marines</a><a href="#legions">Les dix-huit légions</a><a href="#armee">L'Armée et la flotte</a><a href="#forces">Ceux qui servent</a><a href="#xenos">Les ennemis</a><a href="#histoire">Chronologie</a></div>
 <div><b>Veyrhald</b><a href="#veyrhald">Le monde des serments</a><a href="#maisons">Les sept maisons</a><a href="#herauts">Les Hérauts</a></div>
 <div><b>Le soldat</b><a href="#regiment">Le 507e régiment</a><a href="#jouer">Bien jouer</a><a href="#lexique">Lexique</a></div>
 </nav></div></header>
@@ -234,8 +237,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <h3>La Longue Nuit</h3>
 <p>Ensuite sont venues les tempêtes. Le Warp, la dimension que traversent les vaisseaux, est devenu infranchissable. Chaque monde s'est retrouvé seul, sans pièces de rechange, sans médecins, parfois sans nourriture. Certains ont gardé leurs machines. D'autres, comme Veyrhald, sont revenus aux châteaux et aux épées. Cela a duré cinq mille ans, assez pour oublier que l'on venait des étoiles.</p>
 <figure class="wide"><img src="empereur.webp" alt="L'Empereur lève une épée de feu devant ses armées" loading="lazy"><figcaption>L'Empereur devant ses armées. Fan art : Eddy Gonz.</figcaption></figure>
-<h3>L'homme en armure dorée</h3>
-<p>Sur Terra, des seigneurs de guerre se disputaient des ruines. Un homme les a vaincus un par un, à la tête de ses Guerriers Tonnerre. On ne connaît ni son nom ni son âge : on l'appelle simplement l'Empereur. Une fois Terra unifiée, il a conclu une alliance avec les prêtres-ingénieurs de Mars, qui construisent depuis ses vaisseaux et ses armes. Quand les tempêtes se sont calmées, il a levé les yeux vers le ciel.</p>
+<div class="duo r"><figure><img src="empereur-portrait.webp" alt="L'Empereur, longs cheveux noirs, couronne de lauriers et halo doré" loading="lazy"><figcaption>L'Empereur. Portrait : Disarmonia.</figcaption></figure><div><h3>L'homme en armure dorée</h3><p>Sur Terra, des seigneurs de guerre se disputaient des ruines. Un homme les a vaincus un par un, à la tête de ses Guerriers Tonnerre. On ne connaît ni son nom ni son âge : on l'appelle simplement l'Empereur.</p><p>Une fois Terra unifiée, il s'est allié aux prêtres-ingénieurs de Mars, qui construisent depuis ses vaisseaux et ses armes. Quand les tempêtes se sont calmées, il a levé les yeux vers le ciel.</p></div></div>
 <div class="duo"><figure><img src="croisade.webp" alt="L'Empereur charge à la tête de ses légions" loading="lazy"><figcaption>L'Empereur à la tête de ses légions. Artiste non identifié.</figcaption></figure><div><h3>Rejoignez-nous</h3><p>Depuis deux siècles, des milliers de flottes cherchent les mondes perdus. À chacun, elles proposent la même chose : <b>rejoignez-nous</b>.</p><p>Ceux qui acceptent reçoivent protection, machines et médecine. En échange, ils donnent un tribut et des soldats. Ceux qui refusent sont conquis. On appelle cela le ralliement.</p></div></div>
 <h3>La Vérité Impériale</h3>
 <p>C'est la doctrine officielle : la raison et la science, <b>ni dieux ni démons</b>. L'Empereur pense que la superstition a failli tuer l'humanité. Des orateurs, les itérateurs, parcourent les mondes ralliés pour l'enseigner. Les temples deviennent des écoles ou des greniers.</p>
@@ -282,8 +284,10 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <h3>Comment naît un Space Marine</h3>
 <p><b>Le choix.</b> On prend des garçons de dix à quatorze ans environ, les plus solides d'un monde. Beaucoup échouent aux épreuves.</p>
 <p><b>La transformation.</b> Pendant des années, on leur greffe une vingtaine d'organes : un deuxième cœur, un troisième poumon, un sang qui coagule aussitôt. Ces organes viennent du Primarque. Voilà pourquoi une légion se dit « fils » de son chef.</p>
+<figure><img src="rituel.webp" alt="Un guerrier torse nu reçoit son armure bleue, entouré de serviteurs en capuche" loading="lazy"><figcaption>Un Ultramarine reçoit son armure. Illustration : Games Workshop, Warhammer Community.</figcaption></figure>
 <p><b>Le résultat.</b> Un guerrier qui dort à peine, ne vieillit presque pas et ne ressent plus la peur comme nous. Il a tout donné pour cela : sa famille, son enfance, une vie normale.</p>
 <div class="duo r"><figure><img src="horus.webp" alt="Horus en armure et cape rouge" loading="lazy"><figcaption>Horus, seizième Primarque. Artiste non identifié.</figcaption></figure><div><h3>Les fils de l'Empereur</h3><p>L'Empereur a créé vingt Primarques. Encore nourrissons, ils ont été arrachés à leur berceau par un accident inexpliqué et dispersés dans la galaxie.</p><p>L'un a grandi chez des chevaliers, un autre parmi des esclaves, un autre dans un temple. Tous sont devenus des maîtres ou des héros. Leur père les a retrouvés l'un après l'autre et leur a confié une légion.</p><p><b>Horus a été retrouvé le premier.</b> Il a combattu trente ans seul aux côtés de l'Empereur.</p></div></div>
+<figure><img src="balcon.webp" alt="Horus et plusieurs Primarques sur un balcon, devant des armées et des Titans" loading="lazy"><figcaption>Les Primarques réunis pour le Triomphe d'Ullanor. Au premier plan, Horus et Fulgrim. Illustration : Games Workshop.</figcaption></figure>
 <h3>Leur équipement</h3>
 <dl>
 <div><dt>Armure énergétique</dt><dd>Une coque de céramite animée par un réacteur dorsal. Votre fusil laser la raye à peine.</dd></div>
@@ -298,20 +302,44 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <h2>Les dix-huit légions</h2>
 <p class="lead">Touchez une bannière pour lire l'histoire de la légion. Une seule compte vraiment pour vous : la dix-septième, les Word Bearers.</p>
 <ul class="flags" id="leg"></ul>
+<p><small>Portraits des Primarques dans les fiches : Disarmonia.</small></p>
 <h3>Et les deux autres ?</h3>
 <p>Il y avait vingt légions. La deuxième et la onzième ont été effacées des archives, avec leurs Primarques. Personne ne sait pourquoi, et il est interdit d'en parler.</p>
 <h3>Comment une légion est organisée</h3>
 <p>Dix Astartes environ forment une escouade, et une centaine une compagnie, menée par un capitaine. Une légion compte des dizaines de milliers de guerriers. La plus grande, les Ultramarines, approche les deux cent cinquante mille.</p>
+<figure><img src="champions.webp" alt="Neuf guerriers de différentes légions posent au soleil couchant" loading="lazy"><figcaption>Des guerriers de plusieurs légions, après une victoire. Artiste non identifié.</figcaption></figure>
+<h3>Frères et rivaux</h3>
+<p>Les légions se battent souvent côte à côte, et comparent leurs victoires ensuite. Les Imperial Fists et les Iron Warriors discutent depuis des années pour savoir qui construit les meilleures murailles.</p>
+<figure><img src="freres.webp" alt="Un Emperor's Children en violet et un Night Lord en bleu nuit combattent ensemble" loading="lazy"><figcaption>Un Emperor's Children et un Night Lord. Fan art : N-Tarou.</figcaption></figure>
+<figure><img src="fists.webp" alt="Des Imperial Fists en armure jaune tirent sous un ciel de feu" loading="lazy"><figcaption>Les Imperial Fists tiennent une position. Artiste non identifié.</figcaption></figure>
+</div></section>
+
+<section class="view" id="armee"><div class="sheet">
+<h2>L'Armée et la flotte</h2>
+<p class="lead">Les Space Marines gagnent les batailles. Vous, vous tenez le terrain, et la flotte vous y emmène.</p>
+<div class="note"><strong>À retenir</strong><ul><li>L'Armée Impériale, c'est vous : des milliards d'humains ordinaires.</li><li>Chaque monde équipe ses soldats à sa manière.</li><li>Un vaisseau de guerre est une ville longue de plusieurs kilomètres.</li></ul></div>
+<figure><img src="blindes.webp" alt="Un char géant et des soldats en armure avancent devant une ville en ruine" loading="lazy"><figcaption>L'Armée Impériale devant une ville rebelle. Illustration : Games Workshop, Warhammer Community.</figcaption></figure>
+<h3>Des milliards de soldats</h3>
+<p>Chaque monde rallié fournit des régiments, avec leurs traditions et leurs uniformes. Certains se battent en manteau, d'autres en cuirasse, comme vous. Ils tiennent le terrain une fois les légions parties.</p>
+<figure><img src="armee.webp" alt="Des soldats en manteau d'hiver avancent dans la neige à côté d'un char géant" loading="lazy"><figcaption>Un autre régiment de l'Armée Impériale, sur un monde de glace. Fan art : Gray-Skull.</figcaption></figure>
+<div class="duo"><figure><img src="auxilia.webp" alt="Des soldats en armure étanche et un marcheur blindé dans des ruines, la nuit" loading="lazy"><figcaption>Des Auxilia Solaires et leur marcheur. Artiste non identifié.</figcaption></figure><div><h3>Les Auxilia Solaires</h3><p>L'élite de l'Armée. Leur armure étanche leur permet de se battre dans le vide, sur la coque d'un vaisseau ou dans un air empoisonné.</p><p>Discipline de fer, matériel excellent. Ils trouvent les régiments féodaux pittoresques.</p></div></div>
+<div class="duo r"><figure><img src="etat-major.webp" alt="Un général en grand uniforme entouré de scribes et de soldats" loading="lazy"><figcaption>Un général et ses scribes en pleine bataille. Artiste non identifié.</figcaption></figure><div><h3>L'état-major</h3><p>Un général commande parfois un million d'hommes. Autour de lui, des scribes notent chaque ordre sur des kilomètres de parchemin.</p><p>Quand un ordre vous semble absurde, il a sans doute été recopié huit fois.</p></div></div>
+<div class="duo"><figure><img src="char.webp" alt="Un char lourd franchit une tranchée sous les tirs" loading="lazy"><figcaption>Un char lourd à l'assaut. Illustration : Games Workshop, Warhammer Community.</figcaption></figure><div><h3>Les blindés</h3><p>Des chars simples, bruyants et increvables, que l'on sait réparer avec un marteau. Les plus gros emportent une dizaine d'hommes et plus d'armes que l'équipage n'en peut compter.</p></div></div>
+<h3>L'artillerie</h3>
+<p>Elle tire pendant des jours avant que l'infanterie ne bouge. Quand elle se tait, préparez-vous à courir.</p>
+<figure><img src="artillerie.webp" alt="Des canons géants et leurs servants, deux Titans au loin" loading="lazy"><figcaption>Une batterie lourde. Au fond, deux Titans. Artiste non identifié.</figcaption></figure>
+<h3>La flotte</h3>
+<p>Des vaisseaux longs de plusieurs kilomètres, avec des équipages de milliers de personnes. Certaines familles y vivent depuis dix générations sans voir le sol.</p>
+<figure><img src="flotte.webp" alt="Des vaisseaux de guerre passent devant une immense station spatiale" loading="lazy"><figcaption>Une flotte devant une station. Artiste non identifié.</figcaption></figure>
+<p>En orbite, un seul cuirassé peut raser une ville. C'est souvent l'argument qui met fin aux négociations.</p>
+<div class="pair sq"><figure><img src="cuirasse.webp" alt="Un cuirassé hérissé de flèches comme une cathédrale" loading="lazy"><figcaption>Un cuirassé et son escorte. Artiste non identifié.</figcaption></figure><figure><img src="bombardement.webp" alt="Des vaisseaux tirent sur une planète" loading="lazy"><figcaption>Un bombardement depuis l'orbite. Artiste non identifié.</figcaption></figure></div>
 </div></section>
 
 <section class="view" id="forces"><div class="sheet">
 <h2>Ceux qui servent</h2>
-<p class="lead">Les Space Marines gagnent les batailles. Tout le reste de l'Imperium fait tourner la guerre.</p>
-<div class="note"><strong>À retenir</strong><ul><li>L'Armée Impériale, c'est vous : des milliards d'humains ordinaires.</li><li>Le Mechanicum construit tout, et garde ses secrets.</li><li>Les psykers sont utiles, et surveillés de très près.</li></ul></div>
-<figure><img src="armee.webp" alt="Des soldats en manteau d'hiver avancent dans la neige à côté d'un char géant" loading="lazy"><figcaption>Un autre régiment de l'Armée Impériale, sur un monde de glace. Fan art : Gray-Skull.</figcaption></figure>
+<p class="lead">Orateurs, prêtres-machines, gardes dorés, guerrières muettes : ceux que l'on croise autour des armées.</p>
+<div class="note"><strong>À retenir</strong><ul><li>Le Mechanicum construit tout, et garde ses secrets.</li><li>Les Custodes gardent l'Empereur. Vous n'en verrez sans doute jamais.</li><li>Les psykers sont utiles, et surveillés de très près.</li></ul></div>
 <dl>
-<div><dt>L'Armée Impériale</dt><dd>Chaque monde rallié fournit des régiments, avec leurs traditions et leurs uniformes. Ils tiennent le terrain une fois les légions parties.</dd></div>
-<div><dt>La flotte</dt><dd>Des vaisseaux longs de plusieurs kilomètres, avec des équipages de milliers de personnes. Certaines familles y vivent depuis dix générations sans voir le sol.</dd></div>
 <div><dt>Les itérateurs</dt><dd>Les orateurs de la Vérité Impériale. Après la conquête, ce sont eux qui gagnent la paix.</dd></div>
 <div><dt>Les commémorateurs</dt><dd>Peintres, poètes et chroniqueurs envoyés avec les flottes pour raconter la Croisade. Les soldats les trouvent encombrants.</dd></div>
 </dl>
@@ -322,6 +350,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <h3>Les gardiens de Terra</h3>
 <p><b>Les Custodes</b> protègent l'Empereur en personne. Ils sont dix mille, et chacun est une œuvre unique. Même un Space Marine baisse le ton devant eux.</p>
 <p><b>Les Sœurs du Silence</b> ont fait vœu de ne plus parler. Leur simple présence éteint les pouvoirs psychiques. Elles traquent les psykers dangereux.</p>
+<figure><img src="gardiens.webp" alt="Un Custodes entouré d'éclairs, suivi d'autres gardes et d'une Sœur du Silence" loading="lazy"><figcaption>Custodes et Sœur du Silence au combat. Détail, artiste non identifié.</figcaption></figure>
 <div class="pair"><figure><img src="custodes.webp" alt="Un Custodes en armure dorée, plumet rouge, hallebarde en main" loading="lazy"><figcaption>Un Custodes et sa lance gardienne. Artiste non identifié.</figcaption></figure><figure><img src="soeur.webp" alt="Une Sœur du Silence, masque de métal et grande épée" loading="lazy"><figcaption>Une Sœur du Silence. Artiste non identifié.</figcaption></figure></div>
 <h3>Les psykers</h3>
 <p>Quelques humains naissent avec des pouvoirs : lire les pensées, voir l'avenir, déplacer des objets. Ils puisent cette force dans le Warp, et certains en perdent la raison. Sans eux, pas de messages entre les mondes. Mais depuis l'édit de Nikaea, il y a trois ans, les légions n'ont plus le droit de les employer au combat.</p>
@@ -415,6 +444,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <section class="view" id="regiment"><div class="sheet">
 <h2>Le 507e, les Parjurés de Rien</h2>
 <p class="lead">Premier régiment levé sur Veyrhald. Aucun de ses soldats n'a jamais rompu un serment, d'où son surnom.</p>
+<figure><img src="soldats.webp" alt="Quatre soldats en armure et chapeau de fer, pavois et fusils laser, autour d'un drapeau rouge à l'aigle" loading="lazy"><figcaption>Une escouade du 507e. Fan art : Storykillinger.</figcaption></figure>
 <ol class="oaths"><li>À mon seigneur, qui m'a nourri.</li><li>À Veyrhald, qui m'a vu naître.</li><li>À l'Empereur, par la voix de Ses Hérauts.</li></ol>
 <p>Chaque recrue prononce ces trois serments. Trois lignes sont alors gravées sur sa cuirasse.</p>
 <h3>Votre équipement</h3>
@@ -515,9 +545,10 @@ const L=[
 ['XIX','Raven Guard','Corvus Corax','Deliverance','Noir','Les maîtres de l\'ombre et de l\'embuscade. Corax a grandi dans une lune-prison, où il a mené la révolte des esclaves. Il se bat pour les opprimés et n\'aime pas les honneurs.'],
 ['XX','Alpha Legion','Alpharius','Inconnu','Bleu et vert','Des espions, des saboteurs, des menteurs. Alpharius a été le dernier Primarque retrouvé. Ses guerriers se ressemblent tous et prétendent souvent s\'appeler Alpharius. Personne ne sait vraiment combien ils sont.']];
 const BX=[8,230,452,675,897,1119,1341,1563,1786],flag=i=>`<svg viewBox="${BX[i%9]-3} ${i<9?5:406} 211 386" aria-hidden="true"><image href="blasons.webp" width="2000" height="800"/></svg>`;
+const face=i=>`<svg class="face" role="img" aria-label="Portrait de ${L[i][2]}" viewBox="${i%6*132} ${(i/6|0)*168} 132 168"><image href="primarques.webp" width="792" height="504"/></svg>`;
 $('#leg').innerHTML=L.map((l,i)=>`<li${l[0]==='XVII'?' class="me"':''}><button>${flag(i)}${l[1]}</button></li>`).join('');
 const card=$('#card');
-$$('#leg button').forEach((b,i)=>b.onclick=()=>{const l=L[i];card.innerHTML=`<div>${flag(i)}<section><h3 id="ct">${l[1]}</h3><dl><div><dt>Légion</dt><dd>${l[0]}</dd></div><div><dt>Primarque</dt><dd>${l[2]}</dd></div><div><dt>Monde</dt><dd>${l[3]}</dd></div><div><dt>Couleurs</dt><dd>${l[4]}</dd></div></dl><p>${l[5]}</p><button class="btn" autofocus>Fermer</button></section></div>`;card.querySelector('.btn').onclick=()=>card.close();card.showModal();card.scrollTop=0});
+$$('#leg button').forEach((b,i)=>b.onclick=()=>{const l=L[i];card.innerHTML=`<div><div class="left">${flag(i)}${face(i)}</div><section><h3 id="ct">${l[1]}</h3><dl><div><dt>Légion</dt><dd>${l[0]}</dd></div><div><dt>Primarque</dt><dd>${l[2]}</dd></div><div><dt>Monde</dt><dd>${l[3]}</dd></div><div><dt>Couleurs</dt><dd>${l[4]}</dd></div></dl><p>${l[5]}</p><button class="btn" autofocus>Fermer</button></section></div>`;card.querySelector('.btn').onclick=()=>card.close();card.showModal();card.scrollTop=0});
 card.onclick=e=>{if(e.target===card){const r=card.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)card.close()}};
 
 /* maisons : nom, texte, champ, meuble */
