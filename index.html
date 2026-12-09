@@ -302,7 +302,7 @@ dialog dl>div{grid-template-columns:minmax(0,1fr);gap:0}
 <h2>Les dix-huit légions</h2>
 <p class="lead">Touchez une bannière pour lire l'histoire de la légion. Une seule compte vraiment pour vous : la dix-septième, les Word Bearers.</p>
 <ul class="flags" id="leg"></ul>
-<p><small>Portraits des Primarques dans les fiches : Disarmonia et un artiste non identifié.</small></p>
+<p><small>Portraits des Primarques dans les fiches : Disarmonia.</small></p>
 <h3>Et les deux autres ?</h3>
 <p>Il y avait vingt légions. La deuxième et la onzième ont été effacées des archives, avec leurs Primarques. Personne ne sait pourquoi, et il est interdit d'en parler.</p>
 <h3>Comment une légion est organisée</h3>
@@ -545,7 +545,7 @@ const L=[
 ['XIX','Raven Guard','Corvus Corax','Deliverance','Noir','Les maîtres de l\'ombre et de l\'embuscade. Corax a grandi dans une lune-prison, où il a mené la révolte des esclaves. Il se bat pour les opprimés et n\'aime pas les honneurs.'],
 ['XX','Alpha Legion','Alpharius','Inconnu','Bleu et vert','Des espions, des saboteurs, des menteurs. Alpharius a été le dernier Primarque retrouvé. Ses guerriers se ressemblent tous et prétendent souvent s\'appeler Alpharius. Personne ne sait vraiment combien ils sont.']];
 const BX=[8,230,452,675,897,1119,1341,1563,1786],flag=i=>`<svg viewBox="${BX[i%9]-3} ${i<9?5:406} 211 386" aria-hidden="true"><image href="blasons.webp" width="2000" height="800"/></svg>`;
-const NEW='III VII XVIII VIII IV XIII XIX XV XII V IX VI'.split(' '),face=i=>{const n=NEW.indexOf(L[i][0]),k=n<0?i:n,h=n<0?168:218;return `<svg class="face" role="img" aria-label="Portrait de ${L[i][2]}" viewBox="${k%6*132} ${(k/6|0)*h} 132 ${h}"><image href="${n<0?'primarques':'primarques-2'}.webp" width="792" height="${n<0?504:436}"/></svg>`};
+const face=i=>`<svg class="face" role="img" aria-label="Portrait de ${L[i][2]}" viewBox="${i%6*166} ${(i/6|0)*244} 166 244"><image href="primarques-18.webp" width="996" height="732"/></svg>`;
 $('#leg').innerHTML=L.map((l,i)=>`<li${l[0]==='XVII'?' class="me"':''}><button>${flag(i)}${l[1]}</button></li>`).join('');
 const card=$('#card');
 $$('#leg button').forEach((b,i)=>b.onclick=()=>{const l=L[i];card.innerHTML=`<div><div class="left">${flag(i)}${face(i)}</div><section><h3 id="ct">${l[1]}</h3><dl><div><dt>Légion</dt><dd>${l[0]}</dd></div><div><dt>Primarque</dt><dd>${l[2]}</dd></div><div><dt>Monde</dt><dd>${l[3]}</dd></div><div><dt>Couleurs</dt><dd>${l[4]}</dd></div></dl><p>${l[5]}</p><button class="btn" autofocus>Fermer</button></section></div>`;card.querySelector('.btn').onclick=()=>card.close();card.showModal();card.scrollTop=0});
